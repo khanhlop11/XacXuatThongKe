@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm nang Ôn thi Tự luận Xác suất &amp; Thống kê (BAS1269) — 7 Chương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Refined Dark Slate Palette ("hơi tối 1 tí" — dịu mắt, chuyên nghiệp, không đen gắt) */
+      --bg-canvas: #0f141d;
+      --bg-surface: #161d29;
+      --bg-elevated: #1c2534;
+      --bg-inset: #111822;
+      --bg-hover: #232f42;
+
+      /* Typography Ink */
+      --text-primary: #e8eef6;
+      --text-secondary: #9aa7b8;
+      --text-muted: #6f7d90;
+
+      /* Borders & Rules */
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-medium: rgba(148, 163, 184, 0.24);
+      --border-strong: rgba(203, 213, 225, 0.34);
+
+      /* Brand & Semantic Accents */
+      --accent-cyan: #38bdf8;
+      --accent-cyan-soft: rgba(56, 189, 248, 0.12);
+      --accent-cyan-border: rgba(56, 189, 248, 0.32);
+
+      --accent-gold: #e5a93c;
+      --accent-gold-soft: rgba(229, 169, 60, 0.14);
+      --accent-gold-text: #f3c46b;
+
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(52, 211, 153, 0.12);
+      --accent-emerald-border: rgba(52, 211, 153, 0.32);
+
+      --accent-rose: #f87171;
+      --accent-rose-soft: rgba(248, 113, 113, 0.10);
+      --accent-rose-border: rgba(248, 113, 113, 0.30);
+
+      --accent-indigo: #818cf8;
+
+      /* Fonts */
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Radii & Shadows */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.28);
+
+      /* Spacing */
+      --space-xs: 0.3rem;
+      --space-sm: 0.6rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+
+      /* Motion */
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(56, 189, 248, 0.08), transparent 70%),
+        radial-gradient(ellipse 60% 35% at 95% 15%, rgba(229, 169, 60, 0.05), transparent 65%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    /* Top Sticky Utility Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 20, 29, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .top-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.7rem var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--accent-cyan-soft), var(--accent-gold-soft));
+      border: 1px solid var(--accent-cyan-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-left: 0.25rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+    .sync-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      border: 1px solid var(--accent-emerald-border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Layout */
+    .page-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) 3.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Masthead */
+    .hero-card {
+      background: linear-gradient(160deg, var(--bg-surface) 0%, #131924 100%);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold), var(--accent-emerald));
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: 0.75rem;
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .dossier-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold-text);
+      border: 1px solid rgba(229, 169, 60, 0.28);
+    }
+    .dossier-pill--cyan {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan-border);
+    }
+    .dossier-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 0.75rem 0;
+      color: #f4f7fb;
+    }
+    .hero-standfirst {
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin: 0;
+      max-width: 76ch;
+    }
+
+    /* KPI Strip & Rubric */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .figure-label {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .figure-value {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .figure-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 0.35rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.85rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      border-radius: 999px;
+      transition: width 260ms var(--ease);
+    }
+
+    /* Rubric Bar */
+    .rubric-bar {
+      display: grid;
+      grid-template-columns: 20fr 30fr 25fr 15fr 10fr;
+      gap: 4px;
+      margin-top: 0.75rem;
+    }
+    .rubric-seg {
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border: 1px solid transparent;
+    }
+    .rubric-seg strong {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+    .rubric-seg--1 { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.28); color: #bae6fd; }
+    .rubric-seg--2 { background: rgba(129, 140, 248, 0.15); border-color: rgba(129, 140, 248, 0.30); color: #c7d2fe; }
+    .rubric-seg--3 { background: rgba(52, 211, 153, 0.13); border-color: rgba(52, 211, 153, 0.28); color: #a7f3d0; }
+    .rubric-seg--4 { background: rgba(229, 169, 60, 0.14); border-color: rgba(229, 169, 60, 0.28); color: #fde68a; }
+    .rubric-seg--5 { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.25); color: #cbd5e1; }
+
+    /* Workbench: 5-Step + Router */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.4rem 0;
+      color: var(--text-primary);
+    }
+    .panel-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* 5-Step List */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .step-item {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      transition: border-color 150ms var(--ease);
+    }
+    .step-item:hover {
+      border-color: var(--border-medium);
+    }
+    .step-item-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.76rem;
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+      border: 1px solid var(--accent-cyan-border);
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .step-item-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+    .step-item-body {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin: 0.4rem 0 0 2.45rem;
+    }
+    .step-quote {
+      margin: 0.5rem 0 0 2.45rem;
+      padding: 0.45rem 0.75rem;
+      background: var(--bg-surface);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+    }
+
+    /* Decision Router Panel */
+    .aside-panel {
+      background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-medium);
+      border-top: 3px solid var(--accent-cyan);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .select-control, .input-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      background: var(--bg-inset);
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+    .select-control:focus, .input-control:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+    .select-control option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+    .router-result {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-medium);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+    }
+    .router-result-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--accent-gold-text);
+      margin: 0.25rem 0 0.5rem 0;
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 42px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #09111b;
+    }
+    .btn-primary:hover {
+      background: #67d0fc;
+    }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.82rem;
+    }
+    .btn-mastered {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border-color: var(--accent-emerald-border);
+    }
+    .btn-mastered:hover {
+      background: rgba(52, 211, 153, 0.2);
+    }
+
+    /* Search & Filter Toolbar */
+    .filter-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .filter-chip {
+      min-height: 38px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms var(--ease);
+    }
+    .filter-chip:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+    }
+    .filter-chip.is-active {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan-border);
+    }
+
+    /* Chapter Sections */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      scroll-margin-top: 76px;
+    }
+    .chapter-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 1.2rem + 0.7vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.35rem 0;
+      color: #f4f7fb;
+    }
+    .chapter-lead {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 78ch;
+    }
+
+    /* Formula Overview Table */
+    .table-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      text-align: left;
+    }
+    .formula-table thead th {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-medium);
+      padding: 0.85rem 1rem;
+      white-space: nowrap;
+    }
+    .formula-table tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+    .formula-table tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .formula-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .td-name {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      min-width: 165px;
+    }
+    .td-math {
+      min-width: 230px;
+      color: var(--text-primary);
+    }
+    .td-when {
+      min-width: 230px;
+      color: var(--text-secondary);
+    }
+    .td-trap {
+      min-width: 200px;
+      color: #fca5a5;
+      font-size: 0.85rem;
+    }
+
+    /* Topic / Worked Example Cards */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .topic-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 84px;
+      transition: border-color 180ms var(--ease);
+    }
+    .topic-card.is-mastered {
+      border-left: 4px solid var(--accent-emerald);
+    }
+    .topic-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.9rem;
+      margin-bottom: var(--space-md);
+    }
+    .topic-card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .tag-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold-text);
+    }
+    .tag-chip--source {
+      background: rgba(129, 140, 248, 0.14);
+      color: #c7d2fe;
+    }
+    .tag-chip--done {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border: 1px solid var(--accent-emerald-border);
+    }
+    .topic-title {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .formula-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+    }
+    .box-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 0.5rem 0;
+    }
+    .math-block {
+      overflow-x: auto;
+      padding: 0.25rem 0;
+      color: #f4f7fb;
+    }
+    .condition-list, .trap-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .condition-list li + li, .trap-list li + li {
+      margin-top: 0.45rem;
+    }
+    .trap-box {
+      background: var(--accent-rose-soft);
+      border: 1px solid var(--accent-rose-border);
+      border-left: 3px solid var(--accent-rose);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-bottom: var(--space-md);
+    }
+    .trap-box .box-kicker {
+      color: var(--accent-rose);
+    }
+    .trap-box .trap-list {
+      color: #fecaca;
+    }
+
+    /* Exam Box & 5-Step Solution */
+    .exam-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      border-top: 2px solid var(--accent-cyan);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+    }
+    .exam-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: 0.75rem;
+    }
+    .exam-prompt {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.1rem;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+    }
+    .solution-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .solution-panel[hidden] {
+      display: none;
+    }
+    .sol-step {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+    }
+    .sol-step-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+    .sol-step--check {
+      border-left: 3px solid var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.05);
+    }
+    .sol-step--check .sol-step-label {
+      color: var(--accent-emerald);
+    }
+    .sol-step-content {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+    .sol-step-content.is-masked {
+      filter: blur(6px);
+      opacity: 0.55;
+      user-select: none;
+      cursor: pointer;
+      transition: filter 180ms var(--ease), opacity 180ms var(--ease);
+    }
+    .sol-step-content.is-masked:hover {
+      opacity: 0.78;
+    }
+
+    /* Quantile Explorer & SVG */
+    .lookup-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-frame {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      min-height: 280px;
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .status-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Empty State & Footer */
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.5rem 0 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* KaTeX dark mode readability & overflow safety */
+    .katex {
+      color: #f1f5f9;
+      font-size: 1.03em;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.45rem 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .workbench-grid,
+      .lookup-grid,
+      .filter-top-row,
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+      .rubric-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-card, .surface-card, .aside-panel, .topic-card, .filter-toolbar {
+        padding: var(--space-md);
+      }
+      .step-item-body, .step-quote {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <nav class="top-nav" aria-label="Điều hướng nhanh">
+    <div class="top-nav-inner">
+      <a href="#top" class="brand-lockup">
+        <span class="brand-mark">P(X)</span>
+        <span class="brand-name">BAS1269 <span class="brand-sub">· XSTK Tự luận</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#workbench" class="nav-link">5 Bước &amp; Chẩn đoán</a>
+        <a href="#filter-bar" class="nav-link">7 Chương ôn tập</a>
+        <a href="#quantile-explorer" class="nav-link">Tra bảng Z</a>
+      </div>
+      <span class="sync-badge" id="sync-status">Tiến độ: 0 / 13</span>
+    </div>
+  </nav>
+
+  <main class="page-grid" id="top">
+
+    <!-- 1. HERO MASTHEAD -->
+    <header class="hero-card">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAS1269 · ÔN THI TỰ LUẬN</span>
+          <span class="dossier-meta">XÁC SUẤT &amp; THỐNG KÊ · TỔNG HỢP 7 CHƯƠNG · MẪU TRÌNH BÀY 5 BƯỚC</span>
+        </div>
+      </div>
+      <h1 class="hero-title">Cẩm nang Ôn thi Tự luận Xác suất Thống kê</h1>
+      <p class="hero-standfirst">
+        Hệ thống đầy đủ công thức 7 chương kèm điều kiện áp dụng ("khi nào dùng"), khung trình bày tự luận 5 bước chuẩn chấm điểm, bẫy mất điểm thường gặp và lời giải mẫu từ Ngân hàng đề thi (NHDT.XSTK) &amp; bộ slide bài giảng.
+      </p>
+    </header>
+
+    <!-- 2. TOP KPI & EXAM RUBRIC STRIP -->
+    <section aria-label="Tổng quan ôn tập và thang điểm chấm tự luận">
+      <div class="kpi-strip">
+        <div class="surface-card">
+          <span class="figure-label">Tiến độ làm chủ kiến thức</span>
+          <div class="figure-value" id="mastery-count">0 / 13</div>
+          <div class="figure-sub">Nhóm công thức trọng tâm đã đánh dấu nắm vững</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="mastery-bar"></div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <span class="figure-label">Phạm vi hệ thống hóa</span>
+          <div class="figure-value">7 Chương · 40+</div>
+          <div class="figure-sub">Công thức cốt lõi kèm bảng điều kiện "khi nào dùng" &amp; bài giải 5 bước</div>
+        </div>
+
+        <div class="surface-card">
+          <span class="figure-label">Nguyên tắc chấm tự luận</span>
+          <div class="figure-value">5 Bước chuẩn</div>
+          <div class="figure-sub">Đúng dạng → Đúng công cụ → Đúng bước → Đúng kết luận</div>
+        </div>
+      </div>
+
+      <div class="surface-card" style="margin-top: var(--space-md);">
+        <span class="figure-label">Cơ cấu trọng số điểm bài thi tự luận (theo Hướng dẫn trình bày BAS1269)</span>
+        <div class="rubric-bar" role="img" aria-label="Cơ cấu điểm: 20% đúng dạng và công cụ, 30% lập luận từng bước, 25% tính toán chính xác, 15% kết luận và diễn giải, 10% trình bày và ký hiệu">
+          <div class="rubric-seg rubric-seg--1"><strong>20%</strong><span>Đúng dạng &amp; công cụ</span></div>
+          <div class="rubric-seg rubric-seg--2"><strong>30%</strong><span>Lập luận từng bước</span></div>
+          <div class="rubric-seg rubric-seg--3"><strong>25%</strong><span>Tính toán chính xác</span></div>
+          <div class="rubric-seg rubric-seg--4"><strong>15%</strong><span>Kết luận &amp; ý nghĩa</span></div>
+          <div class="rubric-seg rubric-seg--5"><strong>10%</strong><span>Ký hiệu</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORKBENCH: 5-STEP ESSAY STANDARD + INTERACTIVE DECISION ROUTER -->
+    <section class="workbench-grid" id="workbench" aria-label="Khung trình bày 5 bước và Công cụ nhận diện dạng toán">
+      <div class="surface-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">CHUẨN TỰ LUẬN</span>
+            <span class="dossier-meta">NGƯỜI CHẤM ĐỌC HIỂU KHÔNG CẦN ĐỀ BÀI</span>
+          </div>
+        </div>
+        <h2 class="panel-title">Quy trình 5 bước trình bày mọi bài tự luận</h2>
+        <p class="panel-desc">Áp dụng nhất quán cho cả 7 chương để giữ trọn 45% điểm lập luận &amp; kết luận ngay cả khi tính số có sai sót nhỏ.</p>
+
+        <div class="steps-list" id="five-steps-container">
+          <div class="step-item">
+            <div class="step-item-head">
+              <span class="index-num">01</span>
+              <span class="step-item-title">Tóm tắt đề &amp; Gọi ký hiệu</span>
+            </div>
+            <p class="step-item-body">Gọi tên biến cố $A, B, C$ (hoặc biến ngẫu nhiên $X, Y$, tham số $\mu, p, \sigma^2$), nêu rõ miền giá trị và đơn vị tính.</p>
+            <div class="step-quote">Mẫu câu: "Gọi $A$ là biến cố… Ta có $|\Omega| = \dots$ vì…", hoặc "Gọi $X$ (đơn vị) là… với $X \in \{\dots\}$."</div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-item-head">
+              <span class="index-num">02</span>
+              <span class="step-item-title">Chọn công cụ &amp; Nêu điều kiện áp dụng</span>
+            </div>
+            <p class="step-item-body">Ghi rõ quy tắc/phân phối/tiêu chuẩn kiểm định sẽ dùng kèm lý do (độc lập, xung khắc, mẫu lớn, tổng thể chuẩn, chưa biết $\sigma^2$…).</p>
+            <div class="step-quote">Mẫu câu: "Vì mỗi phép thử độc lập, xác suất thành công không đổi $p = \dots$, nên $X \sim B(n, p)$."</div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-item-head">
+              <span class="index-num">03</span>
+              <span class="step-item-title">Thay số &amp; Tính toán từng bước</span>
+            </div>
+            <p class="step-item-body">Viết công thức tổng quát trước, thay số rõ ràng sau, không nhảy bước. Với phân phối chuẩn phải chuẩn hóa về $Z$ trước khi tra bảng.</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-item-head">
+              <span class="index-num">04</span>
+              <span class="step-item-title">Kết luận &amp; Diễn giải ý nghĩa thực tiễn</span>
+            </div>
+            <p class="step-item-body">Trả lời trực tiếp câu hỏi của đề bài, ghi đầy đủ đơn vị, độ tin cậy hoặc mức ý nghĩa $\alpha$.</p>
+            <div class="step-quote">Mẫu câu: "Với độ tin cậy $95\%$, trung bình… nằm trong khoảng $(a; b)$ (đơn vị)."</div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-item-head">
+              <span class="index-num">05</span>
+              <span class="step-item-title">Kiểm tra tính hợp lý kết quả</span>
+            </div>
+            <p class="step-item-body">Đối chiếu điều kiện biên: $0 \le P \le 1$; $\sum p_i = 1$ hoặc $\int_{-\infty}^{+\infty} f(x)\,dx = 1$; phương sai $V(X) \ge 0$; cỡ mẫu $n$ làm tròn lên.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Problem Diagnosis Tool -->
+      <aside class="aside-panel" aria-label="Công cụ chẩn đoán nhanh công thức theo dấu hiệu đề bài">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill dossier-pill--cyan">CHẨN ĐOÁN NHANH</span>
+            <span class="dossier-meta">KHI NÀO DÙNG CÔNG THỨC NÀO?</span>
+          </div>
+        </div>
+        <h2 class="panel-title">Gặp dấu hiệu đề bài này → Dùng gì?</h2>
+        <p class="panel-desc">Chọn bài toán bạn đang gặp để xác định ngay chương, công thức, điều kiện và nhảy tới bài giải mẫu.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="router-category">Bước 1: Chọn nhóm câu hỏi trong đề thi</label>
+          <select id="router-category" class="select-control" onchange="updateRouterClues()">
+            <option value="prob">Chương 1 — Tính xác suất biến cố</option>
+            <option value="rv1">Chương 2 — Biến ngẫu nhiên 1 chiều (X rời rạc / liên tục)</option>
+            <option value="dist">Chương 3 — Phân phối xác suất thông dụng</option>
+            <option value="rv2">Chương 4 — Biến ngẫu nhiên 2 chiều (X, Y)</option>
+            <option value="samp">Chương 5 — Phân phối của thống kê mẫu</option>
+            <option value="est">Chương 6 — Khoảng tin cậy &amp; Tìm cỡ mẫu</option>
+            <option value="test">Chương 7 — Kiểm định giả thuyết thống kê</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="router-clue">Bước 2: Chọn dấu hiệu / giả thiết cụ thể của đề</label>
+          <select id="router-clue" class="select-control" onchange="renderRouterResult()"></select>
+        </div>
+
+        <div class="router-result" id="router-result" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <!-- 4. SEARCH & FILTER TOOLBAR -->
+    <section class="filter-toolbar" id="filter-bar" aria-label="Tìm kiếm và lọc công thức 7 chương">
+      <div class="filter-top-row">
+        <div class="field-group" style="margin-bottom: 0;">
+          <label class="field-label" for="search-input">Tìm công thức, điều kiện áp dụng, lỗi sai hoặc số câu NHDT</label>
+          <input type="search" id="search-input" class="input-control" placeholder="Ví dụ: Bayes, Poisson, chưa biết phương sai, Câu 6, Câu 8, F-test..." oninput="applyFilters()">
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0;">
+          <span class="field-label">Chế độ tự luyện</span>
+          <button type="button" class="btn btn-secondary" id="toggle-practice-btn" onclick="togglePracticeMode()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            <span id="practice-btn-label">Ẩn bước tính toán để tự làm</span>
+          </button>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0;">
+          <span class="field-label">Quản lý tiến độ</span>
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="resetMastery(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Đặt lại tiến độ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chip-row" role="tablist" aria-label="Lọc theo chương">
+        <button type="button" class="filter-chip is-active" data-chapter="all" onclick="setChapterFilter('all', this)">Tất cả 7 chương</button>
+        <button type="button" class="filter-chip" data-chapter="1" onclick="setChapterFilter('1', this)">Ch.1 Xác suất cơ bản</button>
+        <button type="button" class="filter-chip" data-chapter="2" onclick="setChapterFilter('2', this)">Ch.2 BNN 1 chiều</button>
+        <button type="button" class="filter-chip" data-chapter="3" onclick="setChapterFilter('3', this)">Ch.3 Phân phối thông dụng</button>
+        <button type="button" class="filter-chip" data-chapter="4" onclick="setChapterFilter('4', this)">Ch.4 BNN 2 chiều</button>
+        <button type="button" class="filter-chip" data-chapter="5" onclick="setChapterFilter('5', this)">Ch.5 Phân phối mẫu</button>
+        <button type="button" class="filter-chip" data-chapter="6" onclick="setChapterFilter('6', this)">Ch.6 Ước lượng</button>
+        <button type="button" class="filter-chip" data-chapter="7" onclick="setChapterFilter('7', this)">Ch.7 Kiểm định</button>
+      </div>
+    </section>
+
+    <!-- 5. MAIN 7-CHAPTER CONTENT CONTAINER -->
+    <div id="chapters-container" aria-live="polite"></div>
+
+    <!-- 6. INTERACTIVE CRITICAL VALUE EXPLORER & COMMON EXAM QUANTILES -->
+    <section class="surface-card" id="quantile-explorer" aria-label="Tra cứu nhanh giá trị tới hạn và minh họa vùng bác bỏ">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PHỤ LỤC TRA BẢNG NHANH</span>
+          <span class="dossier-meta">CHƯƠNG 3 · CHƯƠNG 6 · CHƯƠNG 7</span>
+        </div>
+      </div>
+      <h2 class="panel-title">Minh họa vùng tin cậy &amp; miền bác bỏ $W_\alpha$ + Bảng tra giá trị tới hạn hay thi</h2>
+      <p class="panel-desc">Chọn độ tin cậy / mức ý nghĩa và dạng bài toán (2 phía hay 1 phía) để xem trực quan miền bác bỏ và giá trị $z$ tương ứng cần nhớ khi vào phòng thi.</p>
+
+      <div class="lookup-grid">
+        <div>
+          <div class="field-group">
+            <label class="field-label" for="viz-alpha">Mức ý nghĩa $\alpha$ (hoặc độ tin cậy $1 - \alpha$)</label>
+            <select id="viz-alpha" class="select-control" onchange="updateDistributionViz()">
+              <option value="0.10">α = 0,10 (Độ tin cậy 90%)</option>
+              <option value="0.05" selected>α = 0,05 (Độ tin cậy 95%)</option>
+              <option value="0.04">α = 0,04 (Độ tin cậy 96%)</option>
+              <option value="0.02">α = 0,02 (Độ tin cậy 98%)</option>
+              <option value="0.01">α = 0,01 (Độ tin cậy 99%)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="viz-tail">Loại bài toán (Ước lượng 2 phía / Kiểm định 1 hoặc 2 phía)</label>
+            <select id="viz-tail" class="select-control" onchange="updateDistributionViz()">
+              <option value="two" selected>Hai phía (H1: μ ≠ μ0 hoặc Khoảng tin cậy đối xứng)</option>
+              <option value="right">Một phía phải (H1: μ &gt; μ0)</option>
+              <option value="left">Một phía trái (H1: μ &lt; μ0)</option>
+            </select>
+          </div>
+
+          <div class="router-result" id="viz-readout"></div>
+
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table class="formula-table">
+              <thead>
+                <tr>
+                  <th>Độ tin cậy $(1-\alpha)$</th>
+                  <th>$\alpha$</th>
+                  <th>$z_{\alpha/2}$ (2 phía)</th>
+                  <th>$z_{\alpha}$ (1 phía)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>90%</td><td>0,10</td><td><strong style="color:var(--accent-gold-text);">1,645</strong></td><td>1,282</td></tr>
+                <tr><td>95%</td><td>0,05</td><td><strong style="color:var(--accent-gold-text);">1,960</strong></td><td>1,645</td></tr>
+                <tr><td>96%</td><td>0,04</td><td><strong style="color:var(--accent-gold-text);">2,054</strong></td><td>1,751</td></tr>
+                <tr><td>98%</td><td>0,02</td><td><strong style="color:var(--accent-gold-text);">2,326</strong></td><td>2,054</td></tr>
+                <tr><td>99%</td><td>0,01</td><td><strong style="color:var(--accent-gold-text);">2,576</strong></td><td>2,326</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="svg-frame">
+          <span class="figure-label" id="viz-svg-caption">Phân phối Chuẩn tắc Z ~ N(0, 1) — Miền bác bỏ W_α</span>
+          <svg id="normal-svg" viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="viz-svg-caption">
+            <rect x="0" y="0" width="560" height="270" fill="#111822" rx="6" />
+            <g id="svg-grid"></g>
+            <path id="svg-reject-left" fill="#f87171" fill-opacity="0.32"></path>
+            <path id="svg-reject-right" fill="#f87171" fill-opacity="0.32"></path>
+            <path id="svg-accept" fill="#38bdf8" fill-opacity="0.16"></path>
+            <path id="svg-curve" fill="none" stroke="#38bdf8" stroke-width="2.5"></path>
+            <line x1="30" y1="215" x2="530" y2="215" stroke="#64748b" stroke-width="1.5"></line>
+            <g id="svg-markers"></g>
+          </svg>
+          <p class="status-note" style="margin: 0.7rem 0 0 0;">
+            Vùng tô xanh dương: miền chấp nhận $H_0$ / vùng tin cậy $(1-\alpha)$. Vùng tô đỏ san hô: miền bác bỏ $W_\alpha$ có tổng diện tích bằng $\alpha$.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Nguồn biên soạn: Toàn bộ slide 7 chương Xác suất &amp; Thống kê (BAS1269 — PTIT), tài liệu Hướng dẫn trình bày tự luận (Nguyễn Văn Tiến), và Ngân hàng đề thi (NHDT.XSTK).</span>
+      <span style="font-family:var(--font-mono);">BAS1269 · Dark Pro Edition</span>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    /* ===== DATA: 7 CHAPTERS + FORMULAS + CONDITIONS + TRAPS + WORKED 5-STEP EXAMPLES ===== */
+    const CHAPTERS_DATA = [
+      {
+        chapter: 1,
+        title: `Chương 1: Xác suất cơ bản & Các công thức xác suất`,
+        lead: `Nền tảng về không gian mẫu, biến cố, phép đếm và 5 quy tắc tính xác suất cốt lõi (cộng, nhân, điều kiện, đầy đủ/Bayes, Bernoulli).`,
+        tableRows: [
+          {
+            name: `Xác suất cổ điển`,
+            formula: `$$P(A) = \\frac{|A|}{|\\Omega|}$$`,
+            when: `Các kết cục sơ cấp hữu hạn và đồng khả năng (tung xúc xắc, rút bi/sản phẩm ngẫu nhiên).`,
+            trap: `Quên phân biệt có thứ tự (chỉnh hợp $A_n^k$) với không thứ tự (tổ hợp $C_n^k$).`
+          },
+          {
+            name: `Quy tắc cộng`,
+            formula: `$$P(A \\cup B) = P(A) + P(B) - P(AB)$$`,
+            when: `Tính xác suất xảy ra $A$ "hoặc" $B$. Nếu $A, B$ xung khắc ($AB = \\emptyset$) thì bỏ $-P(AB)$.`,
+            trap: `Quên trừ $P(AB)$ khi hai biến cố KHÔNG xung khắc.`
+          },
+          {
+            name: `Biến cố đối`,
+            formula: `$$P(\\bar{A}) = 1 - P(A)$$`,
+            when: `Đề hỏi "ít nhất một", "có ít nhất", "không quá..." mà xét trực tiếp phải chia quá nhiều trường hợp.`,
+            trap: `Phủ định sai "ít nhất 1" thành "không có hết" là đúng, nhưng "tất cả đều đúng" phủ định phải là "có ít nhất 1 sai".`
+          },
+          {
+            name: `Quy tắc nhân & Điều kiện`,
+            formula: `$$P(AB) = P(A)P(B|A) \\quad ; \\quad P(B|A) = \\frac{P(AB)}{P(A)}$$`,
+            when: `Tính xác suất xảy ra đồng thời ("và"). Nếu $A, B$ độc lập thì $P(AB) = P(A)P(B)$.`,
+            trap: `Mặc định nhân $P(A)P(B)$ khi lấy mẫu KHÔNG hoàn lại (không độc lập).`
+          },
+          {
+            name: `Xác suất đầy đủ & Bayes`,
+            formula: `$$P(A) = \\sum_{i=1}^n P(H_i)P(A|H_i), \\quad P(H_k|A) = \\frac{P(H_k)P(A|H_k)}{P(A)}$$`,
+            when: `Quá trình 2 giai đoạn: chọn nhóm/lô $H_i$ (hệ đầy đủ) rồi mới xảy ra $A$. Bayes dùng khi biết $A$ đã xảy ra, hỏi ngược xác suất thuộc $H_k$.`,
+            trap: `Nhầm $P(A|H_k)$ (thuận) với $P(H_k|A)$ (nghịch); nhóm giả thiết $H_i$ không xung khắc từng đôi hoặc tổng $\\sum P(H_i) \\ne 1$.`
+          },
+          {
+            name: `Công thức Bernoulli`,
+            formula: `$$P_n(k) = C_n^k p^k (1-p)^{n-k}$$`,
+            when: `Lặp $n$ phép thử độc lập, mỗi lần chỉ có Thành công (xs $p$ không đổi) hoặc Thất bại ($1-p$).`,
+            trap: `Dùng Bernoulli khi rút không hoàn lại từ lô nhỏ.`
+          }
+        ],
+        cards: [
+          {
+            id: `ch1-add`,
+            title: `Quy tắc cộng xác suất cho biến cố xung khắc`,
+            badge: `Nhóm 01`,
+            source: `NHDT.XSTK — Câu 8`,
+            formulas: `$$P(A \\cup B) = P(A) + P(B) \\quad (\\text{khi } A \\cap B = \\emptyset)$$
+            $$P(A \\cup B) = P(A) + P(B) - P(AB) \\quad (\\text{tổng quát})$$`,
+            when: [
+              `Đề bài yêu cầu tính xác suất "thuộc loại 1 <strong>hoặc</strong> loại 2", "xảy ra ít nhất một trong hai biến cố".`,
+              `Kiểm tra xem $A$ và $B$ có thể xảy ra đồng thời hay không: nếu không thể cùng xảy ra ($AB = \\emptyset$), dùng ngay công thức cộng đơn giản $P(A) + P(B)$.`
+            ],
+            traps: [
+              `Không gọi tên biến cố bằng lời trước khi viết công thức $P(A \\cup B)$ sẽ bị trừ 10–20% điểm trình bày.`,
+              `Không nêu rõ lý do "vì $A, B$ xung khắc" trước khi bỏ số hạng $P(AB)$.`
+            ],
+            problem: `<strong>Câu 8 (NHDT.XSTK):</strong> Một lô hàng có 40% sản phẩm loại I, 50% sản phẩm loại II, còn lại là phế phẩm. Lấy ngẫu nhiên một sản phẩm của nhà máy, tính xác suất sản phẩm lấy ra thuộc loại 1 hoặc loại 2.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Gọi $A$ là biến cố "sản phẩm lấy ra thuộc loại I", $B$ là biến cố "sản phẩm lấy ra thuộc loại II", và $C = A \\cup B$ là biến cố "sản phẩm lấy ra thuộc loại I hoặc loại II". Theo đề bài: $P(A) = 0{,}4$ và $P(B) = 0{,}5$.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Một sản phẩm được lấy ra không thể đồng thời vừa là loại I vừa là loại II, nên $A$ và $B$ là hai biến cố xung khắc ($A \\cap B = \\emptyset$). Áp dụng quy tắc cộng xác suất cho hai biến cố xung khắc: $P(A \\cup B) = P(A) + P(B)$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `$$P(C) = P(A \\cup B) = 0{,}4 + 0{,}5 = 0{,}9$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Vậy xác suất để sản phẩm lấy ra thuộc loại I hoặc loại II là $0{,}9$ (hay $90\\%$).` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Giá trị $0 \\le 0{,}9 \\le 1$. Kiểm chứng theo biến cố đối: tỷ lệ phế phẩm là $100\\% - 40\\% - 50\\% = 10\\% = 0{,}1$, suy ra $1 - 0{,}1 = 0{,}9$ (hoàn toàn khớp).` }
+            ]
+          },
+          {
+            id: `ch1-mul`,
+            title: `Quy tắc nhân độc lập & Phương pháp biến cố đối`,
+            badge: `Nhóm 02`,
+            source: `NHDT.XSTK — Câu 9`,
+            formulas: `$$P(A_1 \\cup A_2) = 1 - P(\\overline{A_1} \\cap \\overline{A_2}) = 1 - P(\\overline{A_1})P(\\overline{A_2})$$
+            $$P(AB) = P(A)P(B) \\quad (\\text{khi } A, B \\text{ độc lập})$$`,
+            when: [
+              `Bài toán bắn bia, hệ thống mạch nối tiếp/song song, nhiều người thực hiện độc lập và hỏi "có người trúng", "có ít nhất một người thành công", "hệ thống hoạt động".`,
+              `Thay vì cộng nhiều trường hợp (chỉ người 1 trúng, chỉ người 2 trúng, cả 2 trúng), lấy $1$ trừ đi xác suất "tất cả đều thất bại".`
+            ],
+            traps: [
+              `Quên giải thích "vì hai người bắn độc lập nên $\\overline{A_1}, \\overline{A_2}$ cũng độc lập" khi tách $P(\\overline{A_1}\\,\\overline{A_2}) = P(\\overline{A_1})P(\\overline{A_2})$.`,
+              `Nhầm xác suất "có người bắn trúng" thành $P(A_1) + P(A_2) = 0{,}8 + 0{,}9 = 1{,}7 > 1$ (sai nghiêm trọng vì $A_1, A_2$ không xung khắc!).`
+            ],
+            problem: `<strong>Câu 9 (NHDT.XSTK):</strong> Hai người cùng bắn vào một mục tiêu. Khả năng bắn trúng của từng người là $0{,}8$ và $0{,}9$. Tìm xác suất có người bắn trúng mục tiêu.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Gọi $A_1, A_2$ lần lượt là biến cố "người thứ nhất bắn trúng mục tiêu", "người thứ hai bắn trúng mục tiêu". Gọi $B = A_1 \\cup A_2$ là biến cố "có người bắn trúng mục tiêu" (ít nhất một người bắn trúng). Đề cho $P(A_1) = 0{,}8$ và $P(A_2) = 0{,}9$.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Xét biến cố đối $\\overline{B} = \\overline{A_1} \\cap \\overline{A_2}$ ("cả hai người đều bắn trượt"). Vì hai người bắn độc lập nhau nên $A_1, A_2$ độc lập, kéo theo $\\overline{A_1}, \\overline{A_2}$ cũng độc lập. Áp dụng công thức biến cố đối và quy tắc nhân: $P(B) = 1 - P(\\overline{B}) = 1 - P(\\overline{A_1})P(\\overline{A_2})$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `Ta có $P(\\overline{A_1}) = 1 - 0{,}8 = 0{,}2$ và $P(\\overline{A_2}) = 1 - 0{,}9 = 0{,}1$. Do đó:
+              $$P(B) = 1 - 0{,}2 \\times 0{,}1 = 1 - 0{,}02 = 0{,}98$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Vậy xác suất để có người bắn trúng mục tiêu là $0{,}98$ (hay $98\\%$).` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Kiểm chứng bằng công thức cộng tổng quát: $P(A_1 \\cup A_2) = 0{,}8 + 0{,}9 - 0{,}8 \\times 0{,}9 = 1{,}7 - 0{,}72 = 0{,}98$ (khớp và thỏa mãn $0 \\le 0{,}98 \\le 1$).` }
+            ]
+          }
+        ]
+      },
+
+      {
+        chapter: 2,
+        title: `Chương 2: Biến ngẫu nhiên một chiều`,
+        lead: `Phân biệt rạch ròi mô hình rời rạc (bảng PPXS, tổng $\\sum$) và mô hình liên tục (hàm mật độ $f(x)$, tích phân $\\int$), hàm phân phối $F(x)$ cùng các đặc trưng $E(X), V(X), \\text{Mod}X$.`,
+        tableRows: [
+          {
+            name: `Chuẩn hóa BNN rời rạc`,
+            formula: `$$p_i \\ge 0, \\quad \\sum_{i} p_i = 1$$`,
+            when: `Tìm tham số ẩn ($a, p_3$) trong bảng phân phối xác suất hoặc kiểm tra tính hợp lệ của bảng.`,
+            trap: `Quên kiểm tra điều kiện $p_i \\ge 0$ sau khi giải phương trình tìm tham số.`
+          },
+          {
+            name: `Chuẩn hóa hàm mật độ $f(x)$`,
+            formula: `$$f(x) \\ge 0 \\ \\forall x, \\quad \\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1$$`,
+            when: `BNN liên tục cho hàm $f(x)$ chứa hằng số $a, k$ cần xác định trước khi tính xác suất/kỳ vọng.`,
+            trap: `Quên chuẩn hóa hàm mật độ $f(x)$ hoặc lấy cận tích phân sai ra ngoài miền xác định.`
+          },
+          {
+            name: `Hàm phân phối tích lũy $F(x)$`,
+            formula: `$$F(x) = P(X \\le x) = \\begin{cases} \\sum_{x_i \\le x} p_i & (\\text{rời rạc}) \\\\ \\int_{-\\infty}^x f(t)\\,dt & (\\text{liên tục}) \\end{cases}$$`,
+            when: `Chuyển đổi qua lại giữa $f(x) = F'(x)$ và $F(x)$, hoặc tính $P(a < X \\le b) = F(b) - F(a)$.`,
+            trap: `Với BNN rời rạc cần chú ý dấu $<$ hay $\\le$ tại điểm bước nhảy; với BNN liên tục thì $F(+\\infty) = 1$.`
+          },
+          {
+            name: `Kỳ vọng $E(X)$ & Phương sai $V(X)$`,
+            formula: `$$E(X) = \\sum x_i p_i \\text{ hoặc } \\int_{-\\infty}^{+\\infty} x f(x)\\,dx \\quad ; \\quad V(X) = E(X^2) - [E(X)]^2$$`,
+            when: `Tính giá trị trung bình và mức độ phân tán của $X$. Luôn tính $E(X^2)$ rồi trừ $[E(X)]^2$ cho nhanh và ít sai.`,
+            trap: `Nhầm độ lệch chuẩn $\\sigma = \\sqrt{V(X)}$ với phương sai $V(X) = \\sigma^2$; quên bình phương $E(X)$.`
+          },
+          {
+            name: `Tính chất hàm tuyến tính`,
+            formula: `$$E(aX + bY + c) = aE(X) + bE(Y) + c$$
+            $$D(aX + bY + c) = a^2 D(X) + b^2 D(Y) \\quad (\\text{khi } X, Y \\text{ độc lập})$$`,
+            when: `Biến mới $Z$ là tổ hợp tuyến tính của $X, Y$. Chú ý hằng số $c$ triệt tiêu trong phương sai ($D(c)=0$).`,
+            trap: `Đưa hệ số âm ra ngoài phương sai quên bình phương: viết sai thành $-3D(X)$ hoặc $9D(X) - D(Y)$ thay vì $+(-3)^2 D(X) + 1^2 D(Y)$.`
+          }
+        ],
+        cards: [
+          {
+            id: `ch2-discrete`,
+            title: `Bảng phân phối xác suất & Kỳ vọng BNN rời rạc`,
+            badge: `Nhóm 03`,
+            source: `NHDT.XSTK — Câu 6`,
+            formulas: `$$\\sum_{i=1}^n p_i = 1 \\qquad ; \\qquad E(X) = \\sum_{i=1}^n x_i p_i \\qquad ; \\qquad D(X) = \\sum_{i=1}^n x_i^2 p_i - [E(X)]^2$$`,
+            when: [
+              `Biến ngẫu nhiên $X$ nhận tập giá trị đếm được $\\{x_1, x_2, \\dots, x_n\\}$ với xác suất tương ứng $p_1, p_2, \\dots, p_n$.`,
+              `Đề bài cho thiếu một giá trị $x_k$ hoặc một xác suất $p_k$ và cho biết trước kỳ vọng $E(X)$ (hoặc phương sai $D(X)$).`
+            ],
+            traps: [
+              `Giải được $p_3$ nhưng quên kiểm tra điều kiện $0 \\le p_3 \\le 1$.`,
+              `Nhầm $x_i$ (giá trị) với $p_i$ (xác suất) khi lập phương trình $\\sum x_i p_i = E(X)$.`
+            ],
+            problem: `<strong>Câu 6 (NHDT.XSTK):</strong> Biến ngẫu nhiên rời rạc $X$ nhận ba giá trị có thể có là $x_1, x_2, x_3$. Biết $x_1 = 0{,}6$, $x_2 = 4$ với xác suất tương ứng $p_1 = 0{,}3$, $p_2 = 0{,}5$ và có kỳ vọng $E(X) = 8$. Tìm $x_3$ và $p_3$.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Biến ngẫu nhiên rời rạc $X$ có miền giá trị $\\{0{,}6;\\ 4;\\ x_3\\}$ với phân phối xác suất tương ứng $p_1 = 0{,}3;\\ p_2 = 0{,}5;\\ p_3$ và $E(X) = 8$.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Áp dụng hai điều kiện chuẩn của phân phối xác suất rời rạc: tổng xác suất $\\sum_{i=1}^3 p_i = 1$ (với $0 \\le p_i \\le 1$) và công thức kỳ vọng $E(X) = \\sum_{i=1}^3 x_i p_i$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `Từ tính chất tổng xác suất bằng $1$:
+              $$p_1 + p_2 + p_3 = 1 \\implies 0{,}3 + 0{,}5 + p_3 = 1 \\implies p_3 = 0{,}2$$
+              Từ công thức kỳ vọng:
+              $$E(X) = x_1 p_1 + x_2 p_2 + x_3 p_3 = 8$$
+              $$0{,}6 \\times 0{,}3 + 4 \\times 0{,}5 + x_3 \\times 0{,}2 = 8 \\implies 0{,}18 + 2 + 0{,}2x_3 = 8 \\implies 0{,}2x_3 = 5{,}82 \\implies x_3 = 29{,}1$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Vậy giá trị thứ ba của biến ngẫu nhiên $X$ là $x_3 = 29{,}1$ với xác suất tương ứng $p_3 = 0{,}2$.` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Kiểm tra $p_3 = 0{,}2 \\in [0; 1]$, tổng $0{,}3 + 0{,}5 + 0{,}2 = 1$, và $E(X) = 0{,}18 + 2 + 5{,}82 = 8$ (chính xác).` }
+            ]
+          },
+          {
+            id: `ch2-linear`,
+            title: `Kỳ vọng & Phương sai của tổ hợp tuyến tính hai BNN độc lập`,
+            badge: `Nhóm 04`,
+            source: `NHDT.XSTK — Câu 7 (phần 1)`,
+            formulas: `$$E(aX + bY) = aE(X) + bE(Y)$$
+            $$D(aX + bY) = a^2 D(X) + b^2 D(Y) \\quad (\\text{khi } X, Y \\text{ độc lập})$$`,
+            when: [
+              `Biết $E(X), E(Y), D(X), D(Y)$ và $X, Y$ độc lập (hoặc biết thêm $\\text{Cov}(X, Y)$ nếu phụ thuộc).`,
+              `Cần tính kỳ vọng và phương sai của biến mới $Z = aX + bY + c$.`
+            ],
+            traps: [
+              `Lỗi kinh điển: viết $D(-3X + Y) = -3D(X) + D(Y)$ hoặc $9D(X) - D(Y)$ — phương sai KHÔNG bao giờ âm hệ số khi tách tổng đại số các BNN độc lập!`,
+              `Nếu $X, Y$ không độc lập thì phải cộng thêm $2ab\\,\\text{Cov}(X, Y)$.`
+            ],
+            problem: `<strong>Câu 7 (NHDT.XSTK):</strong> Hai biến ngẫu nhiên $X, Y$ độc lập. Tính $E(Z), D(Z)$ với $Z = -3X + Y$. Cho biết $E(X) = 2, E(Y) = 7; D(X) = 4, D(Y) = 5$.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Hai biến ngẫu nhiên $X, Y$ độc lập thỏa $E(X) = 2,\\ E(Y) = 7,\\ D(X) = 4,\\ D(Y) = 5$. Xét $Z = -3X + Y$.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Áp dụng tính chất tuyến tính của kỳ vọng $E(aX + bY) = aE(X) + bE(Y)$ và tính chất phương sai của hai biến ngẫu nhiên độc lập $D(aX + bY) = a^2 D(X) + b^2 D(Y)$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `$$E(Z) = E(-3X + Y) = -3E(X) + E(Y) = -3(2) + 7 = 1$$
+              Vì $X, Y$ độc lập nên:
+              $$D(Z) = D(-3X + Y) = (-3)^2 D(X) + 1^2 D(Y) = 9(4) + 5 = 41$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Vậy kỳ vọng $E(Z) = 1$ và phương sai $D(Z) = 41$.` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Phương sai $D(Z) = 41 \\ge 0$ (hợp lý). Hệ số $-3$ được bình phương thành $9$.` }
+            ]
+          },
+          {
+            id: `ch2-continuous`,
+            title: `Hàm phân phối F(x) & Hàm mật độ f(x) của BNN liên tục`,
+            badge: `Nhóm 05`,
+            source: `NHDT.XSTK — Câu 7 (phần 2)`,
+            formulas: `$$f(x) = F'(x) \\quad ; \\quad \\lim_{x \\to +\\infty} F(x) = 1 \\quad ; \\quad F(x_0^-) = F(x_0) \\ (\\text{liên tục})$$
+            $$P(a \\le X < b) = P(a < X < b) = F(b) - F(a) = \\int_a^b f(x)\\,dx$$`,
+            when: [
+              `Đề bài cho trước hàm phân phối $F(x)$ từng khúc chứa tham số $k$ và yêu cầu tìm $k$, tìm hàm mật độ $f(x)$, tính xác suất trên các khoảng/hợp các khoảng.`,
+              `Với BNN liên tục, xác suất tại một điểm đơn lẻ bằng $0$ ($P(X = a) = 0$), nên dấu $<$ và $\\le$ cho cùng xác suất.`
+            ],
+            traps: [
+              `Khi tính xác suất hợp của hai biến cố $P(A \\cup B)$ mà $A, B$ giao nhau khác rỗng (ví dụ $\\{1/2 \\le X < 5\\} \\cup \\{X \\ge 2\\}$), nếu cộng thẳng mà không rút gọn tập hợp hoặc trừ phần giao sẽ ra xác suất $> 1$!`,
+              `Lưu ý kỹ thuật đề in: trong đề NHDT gốc đoạn $x > 1$ có lỗi đánh máy ghi là $0$, trong khi theo định nghĩa hàm phân phối tích lũy luôn phải có $F(x) = 1$ với $x > 1$ để $\\lim_{x \\to +\\infty} F(x) = 1$. Cần dùng tính chất $F(1) = 1$ để giải $k$.`
+            ],
+            problem: `<strong>Câu 7 (NHDT.XSTK — BNN liên tục):</strong> Biến ngẫu nhiên $X$ có hàm phân bố: $F(x) = 0$ nếu $x \\le 0$; $F(x) = x^2 + kx$ nếu $0 < x \\le 1$; và $F(x) = 1$ khi $x > 1$ (đề gốc in nhầm $0$ tại nhánh $x>1$).<br>1. Tìm $k$. Tìm hàm mật độ $f(x)$.<br>2. Tính xác suất $P(\\{1/2 \\le X < 5\\} \\cup \\{X \\ge 2\\})$.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `$X$ là biến ngẫu nhiên liên tục có hàm phân phối tích lũy $F(x)$ xác định từng khúc trên $\\mathbb{R}$, chứa tham số thực $k$.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Sử dụng tính chất liên tục của hàm phân phối $F(x)$ tại các điểm biên ($x=0$ và $x=1$) cùng điều kiện $\\lim_{x \\to +\\infty} F(x) = 1 \\implies F(1) = 1$. Hàm mật độ xác định bởi $f(x) = F'(x)$. Biến cố hợp $\\{1/2 \\le X < 5\\} \\cup \\{X \\ge 2\\} = \\{X \\ge 1/2\\}$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `<strong>Ý 1:</strong> Do $F(x)$ liên tục và $F(x) = 1$ với $x > 1$ nên tại $x = 1$:
+              $$F(1) = 1^2 + k(1) = 1 \\implies k = 0$$
+              Khi đó $F(x) = x^2$ với $0 < x \\le 1$. Đạo hàm từng khúc ta được hàm mật độ:
+              $$f(x) = \\begin{cases} 2x & \\text{nếu } 0 < x < 1 \\\\ 0 & \\text{trái lại} \\end{cases}$$
+              <strong>Ý 2:</strong> Rút gọn tập hợp: $[1/2;\\ 5) \\cup [2;\\ +\\infty) = [1/2;\\ +\\infty)$. Do $X$ liên tục nên $P(X = 1/2) = 0$:
+              $$P(\\{1/2 \\le X < 5\\} \\cup \\{X \\ge 2\\}) = P(X \\ge 1/2) = 1 - F(1/2) = 1 - \\left(\\frac{1}{2}\\right)^2 = 1 - 0{,}25 = 0{,}75$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Vậy $k = 0$; hàm mật độ là $f(x) = 2x$ trên $(0;1)$ (bằng $0$ ngoài khoảng đó); và $P(\\{1/2 \\le X < 5\\} \\cup \\{X \\ge 2\\}) = 0{,}75$.` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Kiểm tra chuẩn hóa: $\\int_0^1 2x\\,dx = [x^2]_0^1 = 1$, $f(x) \\ge 0$ mọi $x$, và $\\int_{1/2}^1 2x\\,dx = 1 - 1/4 = 0{,}75 \\in [0;1]$.` }
+            ]
+          }
+        ]
+      },
+
+      {
+        chapter: 3,
+        title: `Chương 3: Các quy luật phân phối xác suất thông dụng`,
+        lead: `Nhận dạng đúng quy luật phân phối từ bối cảnh bài toán, ghi rõ ký hiệu và tham số ($n, p, \\lambda, \\mu, \\sigma$), và nắm vững điều kiện xấp xỉ giữa Nhị thức – Poisson – Chuẩn.`,
+        tableRows: [
+          {
+            name: `Bernoulli $A(p)$`,
+            formula: `$$P(X=1)=p,\\ P(X=0)=q \\quad ; \\quad E(X)=p,\\ V(X)=pq$$`,
+            when: `1 phép thử duy nhất với 2 kết cục (1: thành công, 0: thất bại).`,
+            trap: `Nhầm với Nhị thức khi có $n > 1$ phép thử.`
+          },
+          {
+            name: `Nhị thức $B(n, p)$`,
+            formula: `$$P(X=k) = C_n^k p^k (1-p)^{n-k} \\quad ; \\quad E(X)=np,\\ V(X)=npq$$`,
+            when: `Lặp $n$ phép thử ĐỘC LẬP, xác suất thành công $p$ KHÔNG ĐỔI (hoặc lấy có hoàn lại).`,
+            trap: `Dùng $B(n,p)$ khi rút KHÔNG hoàn lại từ lô nhỏ ($N \\le 20n$).`
+          },
+          {
+            name: `Siêu bội $H(N, M, n)$`,
+            formula: `$$P(X=k) = \\frac{C_M^k C_{N-M}^{n-k}}{C_N^n} \\quad ; \\quad E(X)=n\\frac{M}{N},\\ V(X)=n\\frac{M}{N}\\left(1-\\frac{M}{N}\\right)\\frac{N-n}{N-1}$$`,
+            when: `Lấy mẫu KHÔNG hoàn lại cỡ $n$ từ tổng thể hữu hạn $N$ phần tử trong đó có $M$ phần tử loại A.`,
+            trap: `Quên hệ số hiệu chỉnh hữu hạn $\\frac{N-n}{N-1}$ trong $V(X)$; nếu $N > 20n$ mới được xấp xỉ sang $B(n, M/N)$.`
+          },
+          {
+            name: `Poisson $P(\\lambda)$`,
+            formula: `$$P(X=k) = \\frac{\\lambda^k e^{-\\lambda}}{k!} \\quad ; \\quad E(X)=V(X)=\\lambda$$`,
+            when: `Đếm số sự kiện hiếm xuất hiện ngẫu nhiên, độc lập theo khoảng thời gian/không gian ($\\lambda = \\text{tốc độ} \\times t$), hoặc xấp xỉ $B(n,p)$ khi $n \\ge 20, p \\le 0{,}05$ (hay $n \\ge 100, p \\le 0{,}1$).`,
+            trap: `Quên quy đổi $\\lambda$ theo đúng đơn vị thời gian mới của câu hỏi (ví dụ 1 phút → 10 giây hoặc 3 phút).`
+          },
+          {
+            name: `Phân phối Mũ $E(\\lambda)$`,
+            formula: `$$f(x) = \\lambda e^{-\\lambda x} \\ (x \\ge 0) \\quad ; \\quad E(X) = \\frac{1}{\\lambda},\\ V(X) = \\frac{1}{\\lambda^2}$$`,
+            when: `Thời gian chờ giữa hai sự kiện Poisson liên tiếp hoặc tuổi thọ thiết bị không nhớ ($P(X > x) = e^{-\\lambda x}$).`,
+            trap: `Nhầm giữa $\\lambda$ (tần suất) và $E(X) = 1/\\lambda$ (thời gian trung bình).`
+          },
+          {
+            name: `Phân phối Chuẩn $N(\\mu, \\sigma^2)$`,
+            formula: `$$Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1) \\quad ; \\quad P(a < X < b) = \\Phi\\left(\\frac{b-\\mu}{\\sigma}\\right) - \\Phi\\left(\\frac{a-\\mu}{\\sigma}\\right)$$`,
+            when: `Đại lượng đo lường tự nhiên (trọng lượng, chiều cao, thời gian chờ), hoặc xấp xỉ $B(n,p)$ khi $np \\ge 5, nq \\ge 5$ / $P(\\lambda)$ khi $\\lambda > 20$.`,
+            trap: `Lỗi hay gặp nhất: đề cho $N(\\mu, \\sigma^2)$ (ví dụ $N(4{,}5; 1{,}21)$) nhưng quên lấy căn bậc hai $\\sigma = \\sqrt{1{,}21} = 1{,}1$ mà thay thẳng $1{,}21$ vào mẫu số!`
+          }
+        ],
+        cards: [
+          {
+            id: `ch3-binomial`,
+            title: `Phân phối Nhị thức B(n, p) — Mô hình nhiều tầng`,
+            badge: `Nhóm 06`,
+            source: `Slide Chương 3 — Ví dụ 4`,
+            formulas: `$$X \\sim B(n, p) \\implies P(X = k) = C_n^k p^k (1-p)^{n-k} \\quad (k = 0, 1, \\dots, n)$$
+            $$P(X \\ge 1) = 1 - P(X = 0) = 1 - (1-p)^n$$`,
+            when: [
+              `Mỗi sản phẩm/phép thử kiểm tra độc lập với xác suất hỏng/đạt không đổi $p$.`,
+              `Bài toán có thể lồng 2 lớp nhị thức: lớp trong đếm số sp hỏng trong 1 lô, lớp ngoài đếm số lô hỏng trong $m$ lô.`
+            ],
+            traps: [
+              `Dùng lại số làm tròn quá thô từ ý 1 sang ý 2 gây sai số tích lũy.`,
+              `Không định nghĩa biến ngẫu nhiên mới $Y$ cho lớp ngoài ở ý 2 mà dùng chung ký hiệu $X$.`
+            ],
+            problem: `<strong>Ví dụ 4 (Slide Chương 3):</strong> Một chuỗi cửa hàng mua thiết bị điện tử có tỷ lệ hư hỏng là $3\\%$.<br>1. Bộ phận kiểm tra lấy ngẫu nhiên $20$ thiết bị từ lô hàng. Xác suất có ít nhất $1$ thiết bị hỏng là bao nhiêu?<br>2. Giả sử cửa hàng nhập $10$ lô hàng trong 1 tháng và mỗi lô đều kiểm tra ngẫu nhiên $20$ thiết bị. Tính xác suất có đúng $3$ lô hàng có chứa ít nhất $1$ thiết bị hỏng.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Gọi $X$ là số thiết bị hỏng trong $20$ thiết bị kiểm tra ($X \\in \\{0, 1, \\dots, 20\\}$). Gọi $Y$ là số lô hàng (trong $10$ lô) có chứa ít nhất $1$ thiết bị hỏng ($Y \\in \\{0, 1, \\dots, 10\\}$).` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Vì mỗi thiết bị trong mẫu kiểm tra độc lập và có xác suất hỏng không đổi $p = 0{,}03$, nên $X \\sim B(20;\\ 0{,}03)$. Ở ý 2, $10$ lô hàng được kiểm tra độc lập với xác suất "có ít nhất 1 thiết bị hỏng" ở mỗi lô là $p_Y = P(X \\ge 1)$, nên $Y \\sim B(10;\\ p_Y)$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `<strong>Ý 1:</strong>
+              $$p_Y = P(X \\ge 1) = 1 - P(X = 0) = 1 - C_{20}^0 (0{,}03)^0 (0{,}97)^{20} = 1 - 0{,}97^{20} \\approx 1 - 0{,}5438 = 0{,}4562$$
+              <strong>Ý 2:</strong> Với $Y \\sim B(10;\\ 0{,}4562)$:
+              $$P(Y = 3) = C_{10}^3 (0{,}4562)^3 (1 - 0{,}4562)^7 = 120 \\times 0{,}09495 \\times 0{,}01407 \\approx 0{,}1604$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Xác suất có ít nhất 1 thiết bị hỏng trong 20 thiết bị là $0{,}4562$; xác suất trong 10 lô có đúng 3 lô chứa ít nhất 1 thiết bị hỏng là $0{,}1604$.` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Cả hai xác suất đều nằm trong $[0; 1]$, kỳ vọng số lô có máy hỏng là $E(Y) = 10 \\times 0{,}4562 = 4{,}562$ lô, nên tại $Y = 3$ xác suất khoảng $16\\%$ là hợp lý.` }
+            ]
+          },
+          {
+            id: `ch3-poisson`,
+            title: `Phân phối Poisson P(λ) & Quy đổi tham số thời gian`,
+            badge: `Nhóm 07`,
+            source: `NHDT.XSTK — Câu 8 (Chương 3)`,
+            formulas: `$$X \\sim P(\\lambda), \\quad \\lambda = \\lambda_0 \\cdot t \\implies P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!} \\quad (k = 0, 1, 2, \\dots)$$`,
+            when: [
+              `Các sự kiện (cuộc gọi đến tổng đài, khách hàng vào quầy, lỗi trên 1m vải) xuất hiện ngẫu nhiên, độc lập với cường độ trung bình $\\lambda_0$ trên một đơn vị thời gian/không gian.`,
+              `BẮT BUỘC nhân $\\lambda_0$ với độ dài khoảng thời gian $t$ đang xét trong từng câu hỏi.`
+            ],
+            traps: [
+              `Giữ nguyên $\\lambda = 2$ cho cả khoảng $10$ giây và $3$ phút mà không quy đổi!`,
+              `Ở ý 3 ("trong 3 phút liên tiếp, <strong>mỗi phút</strong> có nhiều nhất 1 cuộc gọi"): nhầm sang dùng biến $X_2 \\sim P(6)$ tính $P(X_2 \\le 3)$ là SAI hoàn toàn, vì phải là giao của 3 biến cố độc lập trên từng phút ($p^3$).`
+            ],
+            problem: `<strong>Câu 8 (NHDT.XSTK):</strong> Ở một tổng đài bưu điện các cuộc điện thoại gọi đến xuất hiện một cách ngẫu nhiên, độc lập với nhau và trung bình có $2$ cuộc gọi trong một phút. Tính xác suất để:<br>1. Có ít nhất một cuộc gọi trong khoảng thời gian $10$ giây.<br>2. Trong khoảng thời gian $3$ phút có nhiều nhất ba cuộc gọi.<br>3. Trong khoảng thời gian $3$ phút liên tiếp mỗi phút có nhiều nhất một cuộc gọi.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Tốc độ trung bình $\\lambda_0 = 2$ cuộc/phút. Gọi $X_1$ là số cuộc gọi trong $10$ giây ($1/6$ phút); $X_2$ là số cuộc gọi trong $3$ phút; $Y_i$ ($i=1,2,3$) là số cuộc gọi ở phút thứ $i$.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Vì các cuộc gọi đến ngẫu nhiên, độc lập với tốc độ trung bình không đổi nên số cuộc gọi trong khoảng thời gian $t$ tuân theo phân phối Poisson $P(\\lambda)$ với $\\lambda = 2t$. Ở ý 3, số cuộc gọi trong 3 phút liên tiếp độc lập nhau nên áp dụng quy tắc nhân cho 3 biến cố độc lập.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `<strong>Ý 1:</strong> Trong $t_1 = \\frac{10}{60} = \\frac{1}{6}$ phút $\\implies \\lambda_1 = 2 \\cdot \\frac{1}{6} = \\frac{1}{3}$, tức $X_1 \\sim P(1/3)$:
+              $$P(X_1 \\ge 1) = 1 - P(X_1 = 0) = 1 - \\frac{(1/3)^0 e^{-1/3}}{0!} = 1 - e^{-1/3} \\approx 0{,}2835$$
+              <strong>Ý 2:</strong> Trong $t_2 = 3$ phút $\\implies \\lambda_2 = 2 \\cdot 3 = 6$, tức $X_2 \\sim P(6)$:
+              $$P(X_2 \\le 3) = \\sum_{k=0}^3 \\frac{6^k e^{-6}}{k!} = e^{-6}\\left(1 + 6 + \\frac{36}{2} + \\frac{216}{6}\\right) = 61 e^{-6} \\approx 0{,}1512$$
+              <strong>Ý 3:</strong> Trong mỗi 1 phút, $Y_i \\sim P(2)$ nên xác suất phút thứ $i$ có nhiều nhất 1 cuộc gọi là:
+              $$p = P(Y_i \\le 1) = e^{-2}(1 + 2) = 3e^{-2} \\approx 0{,}4060$$
+              Vì 3 phút độc lập nhau nên xác suất cả 3 phút đều có tối đa 1 cuộc gọi là:
+              $$P = p^3 = (3e^{-2})^3 = 27 e^{-6} \\approx 0{,}0669$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Các xác suất cần tìm lần lượt là: (1) $0{,}2835$; (2) $0{,}1512$; (3) $0{,}0669$.` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Cả 3 giá trị đều thuộc $[0; 1]$ và hợp trực giác: xác suất mỗi phút $\\le 1$ cuộc trong 3 phút liên tiếp ($0{,}0669$) chặt chẽ hơn nên nhỏ hơn xác suất tổng 3 phút $\\le 3$ cuộc ($0{,}1512$).` }
+            ]
+          },
+          {
+            id: `ch3-normal`,
+            title: `Phân phối Chuẩn N(μ, σ²) — Chuẩn hóa Z & Bài toán ngược tìm phân vị`,
+            badge: `Nhóm 08`,
+            source: `Slide Chương 3 — Ví dụ 21`,
+            formulas: `$$X \\sim N(\\mu, \\sigma^2) \\implies Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$$
+            $$P(a \\le X \\le b) = \\Phi\\left(\\frac{b-\\mu}{\\sigma}\\right) - \\Phi\\left(\\frac{a-\\mu}{\\sigma}\\right) = \\varphi_0\\left(\\frac{b-\\mu}{\\sigma}\\right) - \\varphi_0\\left(\\frac{a-\\mu}{\\sigma}\\right)$$`,
+            when: [
+              `Bài toán cho $X \\sim N(\\mu, \\sigma^2)$ (tham số thứ hai là phương sai $\\sigma^2$, hoặc cho $\\mu$ và độ lệch chuẩn $\\sigma$).`,
+              `Tính xác suất (bài toán thuận) hoặc tìm ngưỡng $t$ khi biết xác suất (bài toán ngược).`
+            ],
+            traps: [
+              `Nhầm $\\sigma^2 = 1{,}21$ là $\\sigma$ (quên khai căn $\\sigma = \\sqrt{1{,}21} = 1{,}1$).`,
+              `Không chuyển về biến chuẩn tắc $Z$ trước khi tra bảng (bị trừ điểm theo Dạng 3 Hướng dẫn trình bày).`,
+              `Nhầm bảng tra $\\Phi(z) = P(Z \\le z)$ (từ $-\\infty$ đến $z$, nhận giá trị từ $0{,}5$ trở lên với $z \\ge 0$) với bảng hàm Laplace $\\varphi_0(z) = P(0 \\le Z \\le z)$ (từ $0$ đến $z$, nhận giá trị $0$ đến $0{,}5$).`
+            ],
+            problem: `<strong>Ví dụ 21 (Slide Chương 3):</strong> Giả sử thời gian khách phải chờ để được phục vụ tại một cửa hàng là BNN $X$, biết $X \\sim N(4{,}5;\\ 1{,}21)$ (phút).<br>1. Tính xác suất khách phải chờ từ $3{,}5$ đến $5$ phút.<br>2. Tìm khoảng thời gian $t$ biết xác suất khách phải chờ không quá $t$ là không quá $5\\%$.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `$X$ (phút) là thời gian chờ của khách, $X \\sim N(\\mu = 4{,}5;\\ \\sigma^2 = 1{,}21) \\implies$ độ lệch chuẩn $\\sigma = \\sqrt{1{,}21} = 1{,}1$ phút.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Chuẩn hóa $X$ về phân phối chuẩn tắc $Z = \\frac{X - \\mu}{\\sigma} = \\frac{X - 4{,}5}{1{,}1} \\sim N(0, 1)$, sau đó tra bảng hàm phân phối chuẩn tắc $\\Phi(z) = P(Z \\le z)$ (hoặc hàm Laplace $\\varphi_0(z) = P(0 \\le Z \\le z)$).` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `<strong>Ý 1:</strong>
+              $$P(3{,}5 \\le X \\le 5) = P\\left(\\frac{3{,}5 - 4{,}5}{1{,}1} \\le Z \\le \\frac{5 - 4{,}5}{1{,}1}\\right) = P(-0{,}91 \\le Z \\le 0{,}45)$$
+              $$= \\Phi(0{,}45) - \\Phi(-0{,}91) = \\Phi(0{,}45) + \\Phi(0{,}91) - 1 = 0{,}6736 + 0{,}8186 - 1 = 0{,}4922$$
+              <em>(Nếu dùng bảng Laplace $\\varphi_0$: $\\varphi_0(0{,}45) + \\varphi_0(0{,}91) = 0{,}1736 + 0{,}3186 = 0{,}4922$.)</em><br>
+              <strong>Ý 2:</strong> Ta cần $P(X \\le t) \\le 0{,}05 \\iff \\Phi\\left(\\frac{t - 4{,}5}{1{,}1}\\right) \\le 0{,}05$.
+              Tra bảng ngược với $\\Phi(-1{,}645) = 0{,}05$ (hay $\\varphi_0(1{,}645) = 0{,}45$):
+              $$\\frac{t - 4{,}5}{1{,}1} \\le -1{,}645 \\implies t \\le 4{,}5 - 1{,}645 \\times 1{,}1 = 2{,}6905 \\text{ phút}$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Xác suất khách phải chờ từ $3{,}5$ đến $5$ phút là $0{,}4922$. Để xác suất chờ không quá $t$ không vượt quá $5\\%$ thì $t \\le 2{,}69$ phút.` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Giá trị $t = 2{,}69 < \\mu = 4{,}5$ phù hợp vì xác suất tích lũy $5\\%$ nằm ở đuôi trái dưới trung bình.` }
+            ]
+          }
+        ]
+      },
+
+      {
+        chapter: 4,
+        title: `Chương 4: Biến ngẫu nhiên hai chiều (X, Y)`,
+        lead: `Phân tích bảng phân phối đồng thời, tính phân phối biên (cộng hàng/cột), kiểm tra tính độc lập trên mọi cặp $(x_i, y_j)$, phân phối có điều kiện, lập phân phối của hàm $Z = g(X, Y)$ và tính $\\text{Cov}(X, Y), \\rho_{XY}$.`,
+        tableRows: [
+          {
+            name: `Phân phối biên (Rời rạc)`,
+            formula: `$$p_X(x_i) = \\sum_{j} p_{ij} \\quad ; \\quad p_Y(y_j) = \\sum_{i} p_{ij}$$`,
+            when: `Cần tìm phân phối thành phần của riêng $X$ hoặc riêng $Y$ từ bảng đồng thời.`,
+            trap: `Cộng nhầm hàng thành cột (cần xác định rõ biến nào nằm theo cột, biến nào nằm theo hàng).`
+          },
+          {
+            name: `Kiểm tra độc lập`,
+            formula: `$$X, Y \\text{ độc lập} \\iff p_{ij} = p_X(x_i)\\cdot p_Y(y_j) \\quad \\forall i, j$$`,
+            when: `Đề hỏi "$X, Y$ có độc lập không?" (rời rạc) hoặc cho hàm mật độ đồng thời $f(x, y) = f_X(x)f_Y(y)$.`,
+            trap: `Chỉ kiểm tra 1 ô thấy bằng nhau rồi kết luận độc lập! Phải kiểm tra TẤT CẢ các ô (còn nếu chỉ cần tìm 1 ô khác nhau thì kết luận ngay phụ thuộc).`
+          },
+          {
+            name: `Phân phối có điều kiện`,
+            formula: `$$p_{X|Y}(x_i | y_j) = \\frac{p_{ij}}{p_Y(y_j)} \\quad ; \\quad p_{Y|X}(y_j | x_i) = \\frac{p_{ij}}{p_X(x_i)}$$`,
+            when: `Tìm xác suất hoặc phân phối của $X$ khi đã biết điều kiện $Y = y_j$.`,
+            trap: `Chia nhầm cho $1$ thay vì chia cho phân phối biên $p_Y(y_j)$ của điều kiện đã cho.`
+          },
+          {
+            name: `Kỳ vọng hàm $Z = h(X, Y)$`,
+            formula: `$$E(h(X,Y)) = \\sum_i \\sum_j h(x_i, y_j)\\,p_{ij}$$`,
+            when: `Tính $E(XY)$, $E(X+Y)$, $E(X \\cdot Y^2)$ từ bảng phân phối đồng thời.`,
+            trap: `Gom nhầm các cặp $(x_i, y_j)$ cho cùng giá trị $Z = z_k$ khi lập bảng phân phối của $Z$.`
+          },
+          {
+            name: `Hiệp phương sai & Tương quan`,
+            formula: `$$\\text{Cov}(X,Y) = E(XY) - E(X)E(Y) \\quad ; \\quad \\rho_{XY} = \\frac{\\text{Cov}(X,Y)}{\\sigma_X \\sigma_Y} \\in [-1; 1]$$`,
+            when: `Đo mức độ phụ thuộc tuyến tính giữa $X$ và $Y$, hoặc tính $V(X \\pm Y) = V(X) + V(Y) \\pm 2\\text{Cov}(X,Y)$.`,
+            trap: `Ngộ nhận $\\text{Cov}(X,Y) = 0 \\implies X, Y$ độc lập (chỉ đúng chiều ngược lại: độc lập $\\implies \\text{Cov} = 0$).`
+          }
+        ],
+        cards: [
+          {
+            id: `ch4-joint`,
+            title: `Phân phối biên, kiểm tra độc lập & hàm Z = XY`,
+            badge: `Nhóm 09`,
+            source: `NHDT.XSTK — Câu 5`,
+            formulas: `$$p_X(x_i) = \\sum_j p_{ij}, \\quad p_Y(y_j) = \\sum_i p_{ij} \\qquad ; \\qquad P(Z = z) = \\sum_{x_i y_j = z} p_{ij}$$`,
+            when: [
+              `Đề bài cho bảng phân phối xác suất đồng thời của $(X, Y)$.`,
+              `Hỏi đầy đủ 4 ý kinh điển: (1) phân phối biên, (2) độc lập, (3) phân phối của $Z = XY$ hoặc $X+Y$, (4) kỳ vọng $E(Z)$.`
+            ],
+            traps: [
+              `Quên gộp xác suất khi hai cặp $(x_i, y_j)$ khác nhau cho cùng giá trị $Z$ (trong bài này $(1, 2)$ và $(2, 1)$ đều cho $Z = XY = 2$).`,
+              `Kết luận $X, Y$ độc lập mà không đối chiếu đủ tất cả 6 ô của bảng $2 \\times 3$.`
+            ],
+            problem: `<strong>Câu 5 (NHDT.XSTK):</strong> Cho $X, Y$ là hai biến ngẫu nhiên rời rạc có phân bố xác suất đồng thời:<br>
+            • Tại $Y = 1$: $P(X=1, Y=1) = 0{,}12$ ; $P(X=2, Y=1) = 0{,}15$ ; $P(X=3, Y=1) = 0{,}03$<br>
+            • Tại $Y = 2$: $P(X=1, Y=2) = 0{,}28$ ; $P(X=2, Y=2) = 0{,}35$ ; $P(X=3, Y=2) = 0{,}07$<br>
+            1. Tìm bảng phân bố xác suất của các thành phần $X$ và $Y$.<br>
+            2. $X, Y$ có độc lập không?<br>
+            3. Tìm bảng phân bố xác suất của biến ngẫu nhiên $Z = XY$.<br>
+            4. Tính $E(Z)$.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `$(X, Y)$ là BNN 2 chiều rời rạc với $X \\in \\{1, 2, 3\\}$ và $Y \\in \\{1, 2\\}$, bảng xác suất đồng thời $p_{ij} = P(X=x_i, Y=y_j)$ có tổng $\\sum p_{ij} = 0{,}30 + 0{,}70 = 1$.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Cộng theo cột để tìm phân phối biên của $X$, cộng theo hàng để tìm phân phối biên của $Y$. Kiểm tra điều kiện $p_{ij} = p_X(x_i)p_Y(y_j)$ với mọi $(i,j)$ để xét độc lập. Với $Z = XY$, liệt kê mọi giá trị $z = x_i y_j$ và cộng dồn xác suất các cặp tương ứng.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `<strong>1. Phân phối thành phần (biên):</strong><br>
+              • $P(X=1) = 0{,}12+0{,}28 = 0{,}40$ ; $P(X=2) = 0{,}15+0{,}35 = 0{,}50$ ; $P(X=3) = 0{,}03+0{,}07 = 0{,}10$.<br>
+              • $P(Y=1) = 0{,}12+0{,}15+0{,}03 = 0{,}30$ ; $P(Y=2) = 0{,}28+0{,}35+0{,}07 = 0{,}70$.<br><br>
+              <strong>2. Kiểm tra tính độc lập:</strong> Kiểm tra cả 6 cặp $(x, y)$:<br>
+              • $P(X=1)P(Y=1) = 0{,}40 \\times 0{,}30 = 0{,}12 = p_{11}$ ; $0{,}50 \\times 0{,}30 = 0{,}15 = p_{21}$ ; $0{,}10 \\times 0{,}30 = 0{,}03 = p_{31}$.<br>
+              • $P(X=1)P(Y=2) = 0{,}40 \\times 0{,}70 = 0{,}28 = p_{12}$ ; $0{,}50 \\times 0{,}70 = 0{,}35 = p_{22}$ ; $0{,}10 \\times 0{,}70 = 0{,}07 = p_{32}$.<br>
+              Mọi cặp đều thỏa mãn $p_{ij} = p_X(x_i)p_Y(y_j)$, nên $X$ và $Y$ <strong>độc lập</strong>.<br><br>
+              <strong>3. Bảng phân phối của $Z = XY$:</strong> Miền giá trị $Z \\in \\{1, 2, 3, 4, 6\\}$:<br>
+              • $P(Z=1) = P(1,1) = 0{,}12$<br>
+              • $P(Z=2) = P(1,2) + P(2,1) = 0{,}28 + 0{,}15 = 0{,}43$<br>
+              • $P(Z=3) = P(3,1) = 0{,}03$<br>
+              • $P(Z=4) = P(2,2) = 0{,}35$<br>
+              • $P(Z=6) = P(3,2) = 0{,}07$<br><br>
+              <strong>4. Kỳ vọng $E(Z)$:</strong>
+              $$E(Z) = 1(0{,}12) + 2(0{,}43) + 3(0{,}03) + 4(0{,}35) + 6(0{,}07) = 0{,}12 + 0{,}86 + 0{,}09 + 1{,}40 + 0{,}42 = 2{,}89$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Đã lập được hai bảng phân phối biên; khẳng định $X, Y$ độc lập; bảng phân phối của $Z=XY$ nhận giá trị $\\{1,2,3,4,6\\}$ với $E(Z) = 2{,}89$.` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Tổng xác suất của $Z$: $0{,}12 + 0{,}43 + 0{,}03 + 0{,}35 + 0{,}07 = 1{,}00$. Kiểm chứng bằng tính chất độc lập: $E(X) = 1(0{,}4)+2(0{,}5)+3(0{,}1) = 1{,}7$; $E(Y) = 1(0{,}3)+2(0{,}7) = 1{,}7 \\implies E(XY) = E(X)E(Y) = 1{,}7 \\times 1{,}7 = 2{,}89$ (trùng khớp tuyệt đối).` }
+            ]
+          }
+        ]
+      },
+
+      {
+        chapter: 5,
+        title: `Chương 5: Mẫu ngẫu nhiên & Phân phối mẫu`,
+        lead: `Cầu nối từ Xác suất sang Thống kê suy diễn: nắm vững các thống kê mẫu ($\\bar{X}, S^2, \\hat{S}^2, F$) và quy luật phân phối của chúng theo Định lý giới hạn trung tâm (CLT).`,
+        tableRows: [
+          {
+            name: `Trung bình & Phương sai mẫu`,
+            formula: `$$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^n x_i \\quad ; \\quad s^2 = \\frac{1}{n-1}\\sum_{i=1}^n (x_i - \\bar{x})^2$$`,
+            when: `Tính các đặc trưng mẫu từ số liệu thô hoặc bảng tần số $(x_i, n_i)$.`,
+            trap: `Nhầm $s^2$ (đã hiệu chỉnh, chia $n-1$, ước lượng không chệch của $\\sigma^2$) với $\\hat{s}^2$ (chưa hiệu chỉnh, chia $n$).`
+          },
+          {
+            name: `Phân phối của $\\bar{X}$ (biết $\\sigma$ hoặc $n \\ge 30$)`,
+            formula: `$$Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}} \\sim N(0, 1) \\quad \\text{hay} \\quad \\bar{X} \\sim N\\left(\\mu, \\frac{\\sigma^2}{n}\\right)$$`,
+            when: `Tổng thể chuẩn đã biết $\\sigma$, hoặc mẫu lớn $n \\ge 30$ (áp dụng CLT, nếu chưa biết $\\sigma$ thì thay bằng $s$).`,
+            trap: `Quên chia $\\sigma$ cho $\\sqrt{n}$ (lấy sai số chuẩn là $\\sigma$ thay vì $\\sigma/\\sqrt{n}$).`
+          },
+          {
+            name: `Phân phối Student của $\\bar{X}$`,
+            formula: `$$T = \\frac{\\bar{X} - \\mu}{S / \\sqrt{n}} \\sim t(n - 1)$$`,
+            when: `Tổng thể phân phối chuẩn, CHƯA biết $\\sigma^2$ và cỡ mẫu nhỏ ($n < 30$).`,
+            trap: `Dùng phân phối chuẩn $Z$ khi mẫu nhỏ chưa biết $\\sigma$; hoặc quên bậc tự do $df = n - 1$.`
+          },
+          {
+            name: `Phân phối tỷ lệ mẫu $F$`,
+            formula: `$$Z = \\frac{F - p}{\\sqrt{p(1-p)/n}} \\approx N(0, 1)$$`,
+            when: `Cỡ mẫu lớn ($n$ đủ lớn để $np \\ge 5, nq \\ge 5$).`,
+            trap: `Quên kiểm tra điều kiện cỡ mẫu lớn khi áp dụng xấp xỉ chuẩn cho $F$.`
+          },
+          {
+            name: `Phân phối Khi-bình phương của $S^2$`,
+            formula: `$$\\chi^2 = \\frac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2(n - 1) \\quad ; \\quad \\frac{n \\hat{S}^2}{\\sigma^2} \\sim \\chi^2(n - 1)$$`,
+            when: `Tổng thể phân phối chuẩn, tính xác suất liên quan đến phương sai mẫu $S^2$ hoặc $\\sum (X_i - \\bar{X})^2$.`,
+            trap: `Nhầm hệ số $(n-1)$ của $S^2$ với hệ số $n$ của $\\hat{S}^2$.`
+          }
+        ],
+        cards: [
+          {
+            id: `ch5-clt`,
+            title: `Phân phối của trung bình mẫu X̄ & Định lý giới hạn trung tâm`,
+            badge: `Nhóm 10`,
+            source: `Slide Chương 5 — Ví dụ 1`,
+            formulas: `$$E(\\bar{X}) = \\mu, \\quad V(\\bar{X}) = \\frac{\\sigma^2}{n}, \\quad \\sigma(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}}$$
+            $$Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}} \\sim N(0, 1)$$`,
+            when: [
+              `Bài toán lấy mẫu kích thước $n$ từ tổng thể có trung bình $\\mu$, độ lệch chuẩn $\\sigma$ (biết trước) và hỏi xác suất để trung bình mẫu $\\bar{X}$ rơi vào khoảng $(a; b)$.`,
+              `Nếu tổng thể chưa rõ phân phối, cần nêu rõ điều kiện $n \\ge 30$ để áp dụng Định lý giới hạn trung tâm (CLT).`
+            ],
+            traps: [
+              `Sai số cực phổ biến: tính $Z = \\frac{510 - 500}{80}$ thay vì chia cho sai số chuẩn $\\frac{80}{\\sqrt{100}} = 8$.`,
+              `Không nêu điều kiện áp dụng Định lý giới hạn trung tâm ở Bước 2.`
+            ],
+            problem: `<strong>Ví dụ 1 (Slide Chương 5):</strong> Giả sử bạn lấy mẫu ngẫu nhiên $n = 100$ giá trị từ một tổng thể có trung bình $\\mu = 500$ và độ lệch chuẩn $\\sigma = 80$. Tính xác suất để trung bình mẫu nằm trong khoảng $(490;\\ 510)$.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Tổng thể có $\\mu = 500$, $\\sigma = 80$. Mẫu ngẫu nhiên kích thước $n = 100$. Gọi $\\bar{X}$ là trung bình mẫu.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Vì kích thước mẫu lớn ($n = 100 \\ge 30$) và đã biết độ lệch chuẩn tổng thể $\\sigma = 80$, theo Định lý giới hạn trung tâm, trung bình mẫu $\\bar{X}$ có phân phối xấp xỉ chuẩn: $\\bar{X} \\sim N\\left(\\mu, \\frac{\\sigma^2}{n}\\right)$. Khi đó $Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}} \\sim N(0, 1)$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `Sai số chuẩn của trung bình mẫu là:
+              $$\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{80}{\\sqrt{100}} = 8$$
+              Chuẩn hóa và tính xác suất:
+              $$P(490 < \\bar{X} < 510) = P\\left(\\frac{490 - 500}{8} < Z < \\frac{510 - 500}{8}\\right) = P(-1{,}25 < Z < 1{,}25)$$
+              $$= 2\\Phi(1{,}25) - 1 = 2(0{,}8944) - 1 = 0{,}7888$$
+              <em>(Hoặc dùng bảng Laplace: $2\\varphi_0(1{,}25) = 2 \\times 0{,}3944 = 0{,}7888$.)</em>` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Vậy xác suất để trung bình mẫu của $100$ quan sát nằm trong khoảng $(490;\\ 510)$ là $0{,}7888$ (khoảng $78{,}88\\%$).` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Khoảng $(490; 510)$ đối xứng quanh $\\mu = 500$ với bán kính $1{,}25\\sigma_{\\bar{X}}$, xác suất $0{,}7888 \\in [0; 1]$ là hoàn toàn hợp lý.` }
+            ]
+          }
+        ]
+      },
+
+      {
+        chapter: 6,
+        title: `Chương 6: Ước lượng tham số (Khoảng tin cậy & Cỡ mẫu)`,
+        lead: `Phân biệt ước lượng điểm với ước lượng khoảng; chọn chính xác công thức khoảng tin cậy cho trung bình $\\mu$ (3 trường hợp), tỷ lệ $p$, phương sai $\\sigma^2$ và tính cỡ mẫu tối thiểu $n$.`,
+        tableRows: [
+          {
+            name: `KTC cho $\\mu$ — TH1 (biết $\\sigma^2$)`,
+            formula: `$$\\bar{x} \\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$$`,
+            when: `Đã biết phương sai tổng thể $\\sigma^2$ (và tổng thể chuẩn hoặc $n \\ge 30$).`,
+            trap: `Dùng nhầm $s$ khi đề đã cho $\\sigma$ hoặc ngược lại.`
+          },
+          {
+            name: `KTC cho $\\mu$ — TH2 (chưa biết $\\sigma^2$, $n \\ge 30$)`,
+            formula: `$$\\bar{x} \\pm z_{\\alpha/2}\\frac{s}{\\sqrt{n}}$$`,
+            when: `Chưa biết $\\sigma^2$ nhưng cỡ mẫu lớn ($n \\ge 30$), dùng phân vị chuẩn $z_{\\alpha/2}$ với độ lệch chuẩn mẫu $s$.`,
+            trap: `Lấy $\\hat{s}$ (chia $n$) thay cho $s$ (chia $n-1$) mà không chú ý, hoặc quên lấy căn khi đề cho $s^2$.`
+          },
+          {
+            name: `KTC cho $\\mu$ — TH3 (chưa biết $\\sigma^2$, $n < 30$)`,
+            formula: `$$\\bar{x} \\pm t(n-1;\\ \\alpha/2)\\frac{s}{\\sqrt{n}}$$`,
+            when: `Tổng thể phân phối chuẩn, CHƯA biết $\\sigma^2$ và cỡ mẫu nhỏ ($n < 30$).`,
+            trap: `Lỗi mất điểm cực nặng: dùng $z_{\\alpha/2} = 1{,}96$ thay vì tra bảng Student $t(n-1;\\ \\alpha/2)$!`
+          },
+          {
+            name: `KTC cho tỷ lệ $p$`,
+            formula: `$$f \\pm z_{\\alpha/2}\\sqrt{\\frac{f(1-f)}{n}}, \\quad f = \\frac{k}{n}$$`,
+            when: `Ước lượng tỷ lệ $p$ (hoặc số phần tử $M = Np$ của tổng thể hữu hạn $N$) với mẫu lớn ($nf \\ge 5, n(1-f) \\ge 5$).`,
+            trap: `Quên nhân $N$ khi đề hỏi "số sản phẩm" thay vì "tỷ lệ", hoặc quên lấy căn biểu thức $\\frac{f(1-f)}{n}$.`
+          },
+          {
+            name: `Tìm cỡ mẫu $n$`,
+            formula: `$$n \\ge \\left(\\frac{z_{\\alpha/2}\\sigma}{\\varepsilon}\\right)^2 \\quad \\text{hoặc} \\quad n \\ge \\frac{z_{\\alpha/2}^2 f(1-f)}{\\varepsilon_p^2}$$`,
+            when: `Đề yêu cầu đạt độ chính xác $\\varepsilon$ cho trước với độ tin cậy $1-\\alpha$. Nếu chưa biết $f$, lấy $f(1-f) \\le 0{,}25$.`,
+            trap: `Làm tròn xuống (vd $663{,}58 \\to 663$) — cỡ mẫu tối thiểu LUÔN phải làm tròn LÊN ($664$).`
+          }
+        ],
+        cards: [
+          {
+            id: `ch6-mean-t`,
+            title: `Khoảng tin cậy cho trung bình μ khi chưa biết σ² và mẫu nhỏ`,
+            badge: `Nhóm 11`,
+            source: `Slide Chương 6 — Bài 4`,
+            formulas: `$$\\left(\\bar{x} - t(n-1;\\ \\alpha/2)\\frac{s}{\\sqrt{n}} \\ ;\\ \\bar{x} + t(n-1;\\ \\alpha/2)\\frac{s}{\\sqrt{n}}\\right)$$`,
+            when: [
+              `Bài toán ước lượng trung bình $\\mu$ của tổng thể có giả thiết phân phối chuẩn.`,
+              `Đề bài CHỈ cho phương sai mẫu $s^2$ (không cho $\\sigma^2$ của tổng thể) và $n < 30$.`
+            ],
+            traps: [
+              `Tra nhầm cột $\\alpha = 0{,}05$ (1 phía) thay vì $\\alpha/2 = 0{,}025$ (2 phía) trong bảng Student.`,
+              `Thay thẳng $s^2 = 0{,}144$ vào vị trí của $s$ (quên tính $s = \\sqrt{0{,}144}$).`
+            ],
+            problem: `<strong>Bài 4 (Slide Chương 6):</strong> Lấy ngẫu nhiên $15$ bao bột do một máy đóng bao sản xuất ta có $\\bar{x} = 39{,}8$; $s^2 = 0{,}144$. Giả thiết trọng lượng các bao bột là BNN có phân phối chuẩn. Hãy ước lượng trọng lượng trung bình $\\mu$ với độ tin cậy $95\\%$.`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Gọi $\\mu$ (kg) là trọng lượng trung bình của các bao bột do máy sản xuất. Từ mẫu kích thước $n = 15$, ta có $\\bar{x} = 39{,}8$, phương sai mẫu hiệu chỉnh $s^2 = 0{,}144 \\implies s = \\sqrt{0{,}144} \\approx 0{,}3795$. Độ tin cậy $1 - \\alpha = 0{,}95 \\implies \\alpha = 0{,}05,\\ \\alpha/2 = 0{,}025$.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Vì tổng thể phân phối chuẩn, chưa biết phương sai tổng thể $\\sigma^2$ và cỡ mẫu nhỏ ($n = 15 < 30$), ta dùng phân phối Student với bậc tự do $n - 1 = 14$. Khoảng tin cậy đối xứng cho $\\mu$ là: $\\bar{x} \\pm t(n-1;\\ \\alpha/2)\\frac{s}{\\sqrt{n}}$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `Tra bảng phân phối Student: $t(14;\\ 0{,}025) = 2{,}145$.<br>
+              Tính sai số ước lượng:
+              $$\\varepsilon = t(14;\\ 0{,}025)\\frac{s}{\\sqrt{n}} = 2{,}145 \\times \\frac{\\sqrt{0{,}144}}{\\sqrt{15}} = 2{,}145 \\times \\sqrt{0{,}0096} \\approx 2{,}145 \\times 0{,}09798 \\approx 0{,}2102$$
+              Khoảng tin cậy cho $\\mu$:
+              $$(39{,}8 - 0{,}2102\\ ;\\ 39{,}8 + 0{,}2102) = (39{,}5898\\ ;\\ 40{,}0102)$$` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Với độ tin cậy $95\\%$, trọng lượng trung bình của các bao bột nằm trong khoảng $(39{,}59;\\ 40{,}01)$ kg.` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Khoảng tin cậy chứa $\\bar{x} = 39{,}8$ ở chính giữa, độ rộng $0{,}42$ kg hợp lý với $s \\approx 0{,}38$ và $n = 15$.` }
+            ]
+          },
+          {
+            id: `ch6-prop-size`,
+            title: `Khoảng tin cậy cho tỷ lệ p (suy ra số lượng Np) & Bài toán cỡ mẫu`,
+            badge: `Nhóm 12`,
+            source: `Slide Chương 6 — Bài 5`,
+            formulas: `$$p \\in \\left(f - z_{\\alpha/2}\\sqrt{\\frac{f(1-f)}{n}} \\ ;\\ f + z_{\\alpha/2}\\sqrt{\\frac{f(1-f)}{n}}\\right), \\qquad M = Np \\in \\left(N(f-\\varepsilon_p);\\ N(f+\\varepsilon_p)\\right)$$
+            $$n \\ge \\frac{z_{\\alpha/2}^2 f(1-f)}{\\varepsilon_p^2}$$`,
+            when: [
+              `Bài toán hỏi tỷ lệ hoặc tổng số sản phẩm đạt chuẩn trong lô $N$ sản phẩm khi khảo sát mẫu $n$.`,
+              `Ý tìm cỡ mẫu $n$: chú ý quy đổi sai số tuyệt đối về số lượng $\\varepsilon_M$ sang sai số tỷ lệ $\\varepsilon_p = \\varepsilon_M / N$.`
+            ],
+            traps: [
+              `Thay $\\varepsilon = 150$ trực tiếp vào công thức cỡ mẫu tỷ lệ thay vì quy đổi $\\varepsilon_p = 150 / 5000 = 0{,}03$!`,
+              `Quên làm tròn LÊN cỡ mẫu $n$ thành số nguyên.`
+            ],
+            problem: `<strong>Bài 5 (Slide Chương 6):</strong> Một lô hàng có $5000$ sản phẩm. Chọn ngẫu nhiên $400$ sản phẩm từ lô hàng thì thấy có $360$ sản phẩm loại A.<br>1. Hãy ước lượng số sản phẩm loại A trong lô hàng với độ tin cậy $96\\%$?<br>2. Nếu muốn ước lượng số sản phẩm loại A của lô hàng đạt độ chính xác $150$ sản phẩm và độ tin cậy $99\\%$ thì phải kiểm tra bao nhiêu sản phẩm?`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Quy mô lô hàng $N = 5000$. Gọi $p$ là tỷ lệ sản phẩm loại A trong lô và $M = N \\cdot p$ là số sản phẩm loại A trong lô. Từ mẫu $n = 400$ có $k = 360$ sản phẩm loại A, tỷ lệ mẫu $f = \\frac{360}{400} = 0{,}9$.` },
+              { label: `Bước 2 · Chọn công cụ & Điều kiện`, content: `Vì $n = 400$ lớn ($nf = 360 \\ge 5$, $n(1-f) = 40 \\ge 5$), áp dụng khoảng tin cậy cho tỷ lệ $p$ dựa trên phân phối chuẩn tắc $Z$ và công thức xác định cỡ mẫu tối thiểu $n \\ge \\frac{z_{\\alpha/2}^2 f(1-f)}{\\varepsilon_p^2}$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `<strong>Ý 1:</strong> Độ tin cậy $1 - \\alpha = 0{,}96 \\implies \\alpha = 0{,}04,\\ \\alpha/2 = 0{,}02 \\implies z_{0{,}02} \\approx 2{,}054$.<br>
+              Sai số ước lượng tỷ lệ:
+              $$\\varepsilon_p = 2{,}054\\sqrt{\\frac{0{,}9 \\times 0{,}1}{400}} = 2{,}054 \\times 0{,}015 \\approx 0{,}03081$$
+              Khoảng tin cậy cho $p$: $(0{,}9 - 0{,}03081\\ ;\\ 0{,}9 + 0{,}03081) = (0{,}86919\\ ;\\ 0{,}93081)$.<br>
+              Nhân với $N = 5000$ để được khoảng tin cậy cho số sản phẩm loại A:
+              $$M \\in (5000 \\times 0{,}86919\\ ;\\ 5000 \\times 0{,}93081) = (4345{,}95\\ ;\\ 4654{,}05)$$
+              <strong>Ý 2:</strong> Độ chính xác $150$ sản phẩm ứng với sai số tỷ lệ $\\varepsilon_p = \\frac{150}{5000} = 0{,}03$. Độ tin cậy $99\\% \\implies \\alpha/2 = 0{,}005 \\implies z_{0{,}005} = 2{,}576$ (hoặc $2{,}58$). Với ước lượng sơ bộ $f = 0{,}9$:
+              $$n \\ge \\frac{2{,}576^2 \\times 0{,}9 \\times 0{,}1}{0{,}03^2} = \\frac{6{,}6358 \\times 0{,}09}{0{,}0009} = 663{,}58 \\implies n = 664 \\text{ sản phẩm}$$
+              <em>(Nếu tra $z_{0{,}005} \\approx 2{,}58$ sẽ cho $n \\ge 665{,}64 \\implies n = 666$ sản phẩm.)</em>` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Với độ tin cậy $96\\%$, lô hàng có từ $4346$ đến $4654$ sản phẩm loại A. Để đạt độ chính xác $150$ sản phẩm ở độ tin cậy $99\\%$, cần kiểm tra tối thiểu $664$ sản phẩm (hoặc $666$ nếu lấy $z_{0{,}005} = 2{,}58$).` },
+              { label: `Bước 5 · Kiểm tra hợp lý`, maskable: true, content: `Khoảng $(4346;\\ 4654)$ đối xứng quanh $N \\cdot f = 4500$ và nhỏ hơn $N = 5000$. Cỡ mẫu $664 > 400$ hợp lý vì độ tin cậy tăng ($96\\% \\to 99\\%$) và sai số giảm ($154 \\to 150$).` }
+            ]
+          }
+        ]
+      },
+
+      {
+        chapter: 7,
+        title: `Chương 7: Kiểm định giả thuyết thống kê`,
+        lead: `Thiết lập đúng cặp giả thuyết $H_0, H_1$ (hai phía $\\ne$, một phía $>$ hoặc $<$), chọn tiêu chuẩn kiểm định ($Z, T, \\chi^2, F$), xác định đúng miền bác bỏ $W_\\alpha$ và kết luận theo chuẩn học thuật.`,
+        tableRows: [
+          {
+            name: `KĐ trung bình 1 mẫu (biết $\\sigma^2$ hoặc $n \\ge 30$)`,
+            formula: `$$Z_{qs} = \\frac{(\\bar{x} - \\mu_0)\\sqrt{n}}{\\sigma \\text{ (hoặc } s\\text{)}} \\sim N(0,1)$$`,
+            when: `Kiểm định $H_0: \\mu = \\mu_0$ khi đã biết $\\sigma^2$, hoặc chưa biết $\\sigma^2$ nhưng $n \\ge 30$.`,
+            trap: `Nhầm miền bác bỏ 2 phía $|Z| > z_{\\alpha/2}$ với 1 phía $Z > z_\\alpha$ hay $Z < -z_\\alpha$.`
+          },
+          {
+            name: `KĐ trung bình 1 mẫu (chưa biết $\\sigma^2$, $n < 30$)`,
+            formula: `$$T_{qs} = \\frac{(\\bar{x} - \\mu_0)\\sqrt{n}}{s} \\sim t(n-1)$$`,
+            when: `Tổng thể chuẩn, chưa biết $\\sigma^2$, mẫu nhỏ $n < 30$.`,
+            trap: `Quên bậc tự do $n-1$ khi tra bảng Student; dùng $Z$ thay cho $T$.`
+          },
+          {
+            name: `KĐ tỷ lệ 1 mẫu`,
+            formula: `$$Z_{qs} = \\frac{(f - p_0)\\sqrt{n}}{\\sqrt{p_0(1-p_0)}} \\sim N(0,1)$$`,
+            when: `Kiểm định $H_0: p = p_0$ với cỡ mẫu lớn ($np_0 \\ge 5, n(1-p_0) \\ge 5$).`,
+            trap: `Lấy mẫu số là $\\sqrt{f(1-f)}$ thay vì $\\sqrt{p_0(1-p_0)}$ (phải thay $p_0$ theo giả thuyết $H_0$!).`
+          },
+          {
+            name: `KĐ so sánh 2 trung bình / 2 tỷ lệ`,
+            formula: `$$Z_{qs} = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}} \\quad (\\text{mẫu lớn})$$`,
+            when: `Hai mẫu ĐỘC LẬP kích thước lớn $n_1, n_2 \\ge 30$. Nếu mẫu nhỏ chuẩn dùng $T$ với $s_p^2$ (khi $\\sigma_1^2=\\sigma_2^2$).`,
+            trap: `Nhầm bài toán 2 mẫu độc lập với bài toán mẫu ghép cặp (paired t-test).`
+          },
+          {
+            name: `KĐ so sánh 2 phương sai ($F$-test)`,
+            formula: `$$F_{qs} = \\frac{s_1^2}{s_2^2} \\sim F(n_1-1;\\ n_2-1) \\quad (\\text{đặt } s_1^2 \\ge s_2^2)$$`,
+            when: `Hai tổng thể phân phối chuẩn độc lập, kiểm định độ ổn định / đồng đều như nhau ($H_0: \\sigma_1^2 = \\sigma_2^2$).`,
+            trap: `Quên chia $\\sum(x_i - \\bar{x})^2$ cho $(n-1)$ để ra $s^2$; quên đặt $s_1^2 > s_2^2$ lên tử số để tra một nhánh bảng $F$.`
+          }
+        ],
+        cards: [
+          {
+            id: `ch7-var-f`,
+            title: `Kiểm định so sánh hai phương sai (F-test) & Lưu ý nhận diện câu hỏi`,
+            badge: `Nhóm 13`,
+            source: `Slide Chương 7 — Ví dụ 25`,
+            formulas: `$$H_0: \\sigma_1^2 = \\sigma_2^2, \\quad H_1: \\sigma_1^2 \\ne \\sigma_2^2 \\qquad ; \\qquad F = \\frac{S_1^2}{S_2^2} \\sim F(n_1 - 1,\\ n_2 - 1)$$
+            $$s_1^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n_1 - 1}, \\quad s_2^2 = \\frac{\\sum (y_j - \\bar{y})^2}{n_2 - 1}$$`,
+            when: [
+              `Đề bài hỏi hai máy móc / hai phương pháp / hai vùng có <strong>"độ chính xác như nhau"</strong> hoặc <strong>"ổn định như nhau"</strong> — đây là từ khóa chỉ kiểm định hai phương sai $\\sigma_1^2 = \\sigma_2^2$.`,
+              `Điều kiện bắt buộc: hai mẫu độc lập rút từ hai tổng thể có phân phối chuẩn.`
+            ],
+            traps: [
+              `Lấy tổng bình phương độ lệch $\\sum (x_i - \\bar{x})^2 = 1059$ làm $s_1^2$ mà quên chia cho $n_1 - 1 = 99$!`,
+              `Nhầm giữa kiểm định độ ổn định (so sánh phương sai $F$-test) với kiểm định năng suất trung bình (so sánh kỳ vọng $Z$-test).`
+            ],
+            problem: `<strong>Ví dụ 25 (Slide Chương 7):</strong> Cho năng suất lúa vùng A là BNN có phân phối chuẩn. Thu hoạch ngẫu nhiên $100$ ha của vùng này ta tính được năng suất trung bình $39{,}7$ tạ/ha và tổng bình phương các độ lệch của mẫu so với trung bình mẫu là $1059$. Ở vùng B người ta thu hoạch ngẫu nhiên $81$ ha và có kết quả tương ứng là $36$ tạ/ha và $810$. Với mức ý nghĩa $5\\%$ có thể cho rằng năng suất ở hai vùng đó ổn định như nhau không?`,
+            steps: [
+              { label: `Bước 1 · Tóm tắt & Ký hiệu`, content: `Gọi $\\sigma_1^2, \\sigma_2^2$ lần lượt là phương sai năng suất lúa vùng A và vùng B. Theo đề bài hai tổng thể có phân phối chuẩn và độc lập:<br>
+              • Vùng A: $n_1 = 100,\\ \\bar{x} = 39{,}7,\\ s_1^2 = \\frac{1059}{100 - 1} = \\frac{1059}{99} \\approx 10{,}697$.<br>
+              • Vùng B: $n_2 = 81,\\ \\bar{y} = 36,\\ s_2^2 = \\frac{810}{81 - 1} = \\frac{810}{80} = 10{,}125$.<br>
+              Mức ý nghĩa $\\alpha = 0{,}05$.` },
+              { label: `Bước 2 · Chọn công cụ & Lập giả thuyết`, content: `"Ổn định như nhau" tương ứng với phương sai bằng nhau. Lập cặp giả thuyết hai phía:
+              $$\\begin{cases} H_0: \\sigma_1^2 = \\sigma_2^2 \\\\ H_1: \\sigma_1^2 \\ne \\sigma_2^2 \\end{cases} \\quad (\\alpha = 0{,}05)$$
+              Vì $s_1^2 > s_2^2$, chọn tiêu chuẩn kiểm định $F = \\frac{S_1^2}{S_2^2} \\sim F(n_1 - 1,\\ n_2 - 1) = F(99,\\ 80)$ khi $H_0$ đúng. Miền bác bỏ trên nhánh phải (khi đặt $S_1^2 \\ge S_2^2$): $W_\\alpha = \\{F_{qs} > F(99,\\ 80;\\ 0{,}025)\\}$.` },
+              { label: `Bước 3 · Thay số & Tính toán`, maskable: true, content: `Giá trị quan sát của tiêu chuẩn kiểm định:
+              $$F_{qs} = \\frac{s_1^2}{s_2^2} = \\frac{10{,}697}{10{,}125} \\approx 1{,}0565$$
+              Tra bảng Fisher-Snedecor với $df_1 = 99,\\ df_2 = 80,\\ \\alpha/2 = 0{,}025$: giá trị tới hạn $F(99,\\ 80;\\ 0{,}025) \\approx 1{,}53$.<br>
+              So sánh: $F_{qs} = 1{,}0565 < 1{,}53$, nên $F_{qs} \\notin W_\\alpha$.` },
+              { label: `Bước 4 · Kết luận`, maskable: true, content: `Với mức ý nghĩa $5\\%$, chưa có cơ sở để bác bỏ $H_0$. Có thể cho rằng năng suất lúa ở hai vùng A và B có độ ổn định (phương sai) như nhau.` },
+              { label: `Bước 5 · Kiểm tra & Lưu ý đối chiếu`, maskable: true, content: `Tỷ số $F_{qs} = 1{,}0565$ rất gần $1$ nên chắc chắn không bác bỏ được $H_0: \\sigma_1^2 = \\sigma_2^2$. <em>(Ghi chú học thuật: nếu kiểm định so sánh năng suất <strong>trung bình</strong> $\\mu_1 = \\mu_2$ thì $Z_{qs} = \\frac{39{,}7 - 36}{\\sqrt{10{,}697/100 + 10{,}125/81}} \\approx 7{,}68 > 1{,}96$, lúc đó mới bác bỏ $H_0$ — lưu ý phân biệt rạch ròi câu hỏi "ổn định như nhau" vs "trung bình như nhau").</em>` }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* ===== DECISION ROUTER DATA ("Khi nào dùng?") ===== */
+    const ROUTER_DATA = {
+      prob: [
+        {
+          label: `Đề hỏi "hoặc", các trường hợp không thể xảy ra đồng thời`,
+          formula: `Quy tắc cộng xung khắc: $P(A \\cup B) = P(A) + P(B)$`,
+          when: `Dùng khi $A \\cap B = \\emptyset$ (ví dụ: sản phẩm loại I hoặc loại II). Nếu có thể xảy ra đồng thời, phải trừ $P(AB)$.`,
+          jumpId: `ch1-add`
+        },
+        {
+          label: `Đề hỏi "có ít nhất một người / thiết bị thành công" (làm độc lập)`,
+          formula: `Biến cố đối + Nhân độc lập: $P(B) = 1 - \\prod P(\\overline{A_i})$`,
+          when: `Dùng khi các phép thử độc lập và xét biến cố đối "tất cả đều hỏng/trượt" gọn hơn hẳn chia trường hợp.`,
+          jumpId: `ch1-mul`
+        },
+        {
+          label: `Quá trình 2 giai đoạn (chọn lô/hộp rồi rút sp); hỏi ngược nguyên nhân`,
+          formula: `Công thức xác suất đầy đủ & Bayes: $P(H_k|A) = \\frac{P(H_k)P(A|H_k)}{\\sum P(H_i)P(A|H_i)}$`,
+          when: `Dùng đầy đủ khi tính $P(A)$ qua hệ giả thiết $H_1, \\dots, H_n$; dùng Bayes khi biết $A$ đã xảy ra và hỏi xác suất xuất phát từ $H_k$.`,
+          jumpId: `ch1-add`
+        }
+      ],
+      rv1: [
+        {
+          label: `Cho bảng phân phối rời rạc thiếu p_k hoặc x_k, biết E(X)`,
+          formula: `$\\sum p_i = 1$ và $E(X) = \\sum x_i p_i$`,
+          when: `Dùng định nghĩa tổng xác suất bằng 1 và công thức kỳ vọng rời rạc. Luôn kiểm tra $0 \\le p_i \\le 1$.`,
+          jumpId: `ch2-discrete`
+        },
+        {
+          label: `Cho E(X), E(Y), D(X), D(Y) độc lập, tính E(aX+bY) và D(aX+bY)`,
+          formula: `$E(aX+bY)=aE(X)+bE(Y)$ ; $D(aX+bY)=a^2 D(X)+b^2 D(Y)$`,
+          when: `Khi $X, Y$ độc lập, phương sai luôn lấy bình phương hệ số $a^2, b^2$ (không bao giờ âm).`,
+          jumpId: `ch2-linear`
+        },
+        {
+          label: `Cho hàm phân phối F(x) từng khúc chứa tham số, tìm hàm mật độ f(x)`,
+          formula: `$F(x_0^-) = F(x_0)$, $F(+\\infty)=1$, $f(x) = F'(x)$`,
+          when: `Dùng tính liên tục của $F(x)$ tại các điểm nối để tìm tham số, sau đó đạo hàm từng khúc ra $f(x)$.`,
+          jumpId: `ch2-continuous`
+        }
+      ],
+      dist: [
+        {
+          label: `Lặp n phép thử độc lập, xác suất thành công p không đổi`,
+          formula: `Phân phối Nhị thức: $X \\sim B(n, p)$, $P(X=k)=C_n^k p^k (1-p)^{n-k}$`,
+          when: `Điều kiện: số lần thử $n$ cố định, phép thử độc lập, $p$ không đổi.`,
+          jumpId: `ch3-binomial`
+        },
+        {
+          label: `Sự kiện xảy ra ngẫu nhiên theo thời gian/không gian với tốc độ trung bình`,
+          formula: `Phân phối Poisson: $X \\sim P(\\lambda)$, $\\lambda = \\lambda_0 \\cdot t$, $P(X=k)=\\frac{\\lambda^k e^{-\\lambda}}{k!}$`,
+          when: `Nhớ nhân tốc độ trung bình $\\lambda_0$ với độ dài khoảng thời gian $t$ đang hỏi!`,
+          jumpId: `ch3-poisson`
+        },
+        {
+          label: `Lấy mẫu KHÔNG hoàn lại cỡ n từ lô hữu hạn N có M phế phẩm`,
+          formula: `Phân phối Siêu bội: $X \\sim H(N, M, n)$, $P(X=k)=\\frac{C_M^k C_{N-M}^{n-k}}{C_N^n}$`,
+          when: `Dùng khi $N \\le 20n$ (rút không hoàn lại khiến xác suất thay đổi qua từng lần rút).`,
+          jumpId: `ch3-binomial`
+        },
+        {
+          label: `Biến ngẫu nhiên chuẩn X ~ N(μ, σ²), tính xác suất hoặc tìm ngưỡng t`,
+          formula: `Chuẩn hóa $Z = \\frac{X-\\mu}{\\sigma} \\sim N(0,1)$`,
+          when: `Nhớ lấy căn bậc hai tham số thứ hai để có $\\sigma$, rồi chuyển toàn bộ về $Z$ trước khi tra bảng.`,
+          jumpId: `ch3-normal`
+        }
+      ],
+      rv2: [
+        {
+          label: `Cho bảng đồng thời (X, Y), hỏi phân phối biên, độc lập, phân phối Z = XY`,
+          formula: `$p_X(x_i)=\\sum_j p_{ij}$ ; Độc lập $\\iff p_{ij}=p_X(x_i)p_Y(y_j)\\ \\forall i,j$`,
+          when: `Phải kiểm tra điều kiện tích xác suất biên cho MỌI ô trong bảng mới được kết luận độc lập.`,
+          jumpId: `ch4-joint`
+        },
+        {
+          label: `Hỏi hệ số tương quan ρ_XY hoặc phương sai V(X ± Y) khi không độc lập`,
+          formula: `$\\text{Cov}(X,Y)=E(XY)-E(X)E(Y)$ ; $\\rho_{XY}=\\frac{\\text{Cov}(X,Y)}{\\sigma_X \\sigma_Y}$`,
+          when: `Nếu đề không cho $X, Y$ độc lập, phải tính $\\text{Cov}(X,Y)$ khi tính phương sai tổng/hiệu.`,
+          jumpId: `ch4-joint`
+        }
+      ],
+      samp: [
+        {
+          label: `Mẫu lớn n ≥ 30 (hoặc biết σ), tính xác suất cho trung bình mẫu X̄`,
+          formula: `$Z = \\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}} \\sim N(0,1)$ (Định lý giới hạn trung tâm)`,
+          when: `Luôn chia độ lệch chuẩn cho $\\sqrt{n}$ để có sai số chuẩn $\\sigma_{\\bar{X}}$.`,
+          jumpId: `ch5-clt`
+        }
+      ],
+      est: [
+        {
+          label: `Ước lượng trung bình μ: tổng thể chuẩn, CHƯA biết σ², mẫu nhỏ n < 30`,
+          formula: `Khoảng tin cậy Student: $\\bar{x} \\pm t(n-1;\\alpha/2)\\frac{s}{\\sqrt{n}}$`,
+          when: `Điều kiện bắt buộc: chưa biết $\\sigma^2$, $n < 30$, tổng thể chuẩn. Không được dùng $z = 1{,}96$.`,
+          jumpId: `ch6-mean-t`
+        },
+        {
+          label: `Ước lượng trung bình μ: đã biết σ² hoặc mẫu lớn n ≥ 30`,
+          formula: `$\\bar{x} \\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$ (hoặc thay $\\sigma$ bởi $s$)`,
+          when: `Dùng phân vị chuẩn tắc $z_{\\alpha/2}$ khi đã biết $\\sigma$ hoặc $n \\ge 30$.`,
+          jumpId: `ch6-mean-t`
+        },
+        {
+          label: `Ước lượng tỷ lệ p / số lượng Np, hoặc tìm cỡ mẫu n cho độ chính xác ε`,
+          formula: `$f \\pm z_{\\alpha/2}\\sqrt{\\frac{f(1-f)}{n}}$ ; $n \\ge \\frac{z_{\\alpha/2}^2 f(1-f)}{\\varepsilon_p^2}$`,
+          when: `Nếu đề cho sai số theo số lượng $\\varepsilon_M$, chia cho $N$ để ra $\\varepsilon_p$. Luôn làm tròn LÊN $n$.`,
+          jumpId: `ch6-prop-size`
+        }
+      ],
+      test: [
+        {
+          label: `Kiểm định trung bình μ (1 mẫu) chưa biết σ², n < 30`,
+          formula: `$T_{qs} = \\frac{(\\bar{x}-\\mu_0)\\sqrt{n}}{s} \\sim t(n-1)$`,
+          when: `Đặt $H_1: \\mu \\ne \\mu_0$ (2 phía), $\\mu > \\mu_0$ (phải), hoặc $\\mu < \\mu_0$ (trái) theo đúng câu hỏi đề bài.`,
+          jumpId: `ch7-var-f`
+        },
+        {
+          label: `So sánh độ ổn định / độ chính xác hai tổng thể chuẩn (2 phương sai)`,
+          formula: `$F_{qs} = \\frac{s_1^2}{s_2^2} \\sim F(n_1-1; n_2-1)$ ($s_1^2 \\ge s_2^2$)`,
+          when: `Từ khóa: "ổn định như nhau", "đồng đều như nhau", "độ chính xác như nhau".`,
+          jumpId: `ch7-var-f`
+        }
+      ]
+    };
+
+    /* ===== APPLICATION STATE (Persisted via localStorage + notebookAppApi) ===== */
+    const STORAGE_KEY = 'bas1269_xstk_dark_pro_v1';
+    let appState = {
+      masteredIds: [],
+      activeChapter: 'all',
+      searchQuery: '',
+      practiceMode: false,
+      expandedSolutions: {}
+    };
+
+    const TOTAL_CARDS = CHAPTERS_DATA.reduce((acc, ch) => acc + ch.cards.length, 0);
+
+    function renderAllMath(rootEl) {
+      if (typeof renderMathInElement === 'function' && rootEl) {
+        try {
+          renderMathInElement(rootEl, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (err) {
+          /* Keep readable fallback text if KaTeX unavailable */
+        }
+      }
+    }
+
+    async function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {}
+      }
+      updateMasteryUI();
+    }
+
+    function updateMasteryUI() {
+      const countEl = document.getElementById('mastery-count');
+      const barEl = document.getElementById('mastery-bar');
+      const statusEl = document.getElementById('sync-status');
+      const count = appState.masteredIds.length;
+      if (countEl) countEl.textContent = `${count} / ${TOTAL_CARDS}`;
+      if (barEl) barEl.style.width = `${Math.round((count / TOTAL_CARDS) * 100)}%`;
+      if (statusEl) statusEl.textContent = `Tiến độ: ${count} / ${TOTAL_CARDS}`;
+    }
+
+    /* ===== ROUTER FUNCTIONS ===== */
+    function updateRouterClues() {
+      const catSel = document.getElementById('router-category');
+      const clueSel = document.getElementById('router-clue');
+      if (!catSel || !clueSel) return;
+      const list = ROUTER_DATA[catSel.value] || [];
+      clueSel.innerHTML = list.map((item, idx) =>
+        `<option value="${idx}">${item.label}</option>`
+      ).join('');
+      renderRouterResult();
+    }
+
+    function renderRouterResult() {
+      const catSel = document.getElementById('router-category');
+      const clueSel = document.getElementById('router-clue');
+      const resEl = document.getElementById('router-result');
+      if (!catSel || !clueSel || !resEl) return;
+
+      const list = ROUTER_DATA[catSel.value] || [];
+      const item = list[Number(clueSel.value)] || list[0];
+      if (!item) return;
+
+      resEl.innerHTML = `
+        <div style="margin-bottom:0.4rem;">
+          <span class="tag-chip">CÔNG CỤ KHUYẾN NGHỊ</span>
+        </div>
+        <div class="router-result-title">${item.formula}</div>
+        <p style="margin: 0 0 0.85rem 0; font-size: 0.9rem; color: var(--text-secondary);"><strong style="color:var(--text-primary);">Khi nào dùng:</strong> ${item.when}</p>
+        <button type="button" class="btn btn-primary btn-sm" onclick="jumpToCard('${item.jumpId}')">
+          <span>Xem bài tập NHDT &amp; lời giải mẫu →</span>
+        </button>
+      `;
+      renderAllMath(resEl);
+    }
+
+    function jumpToCard(cardId) {
+      if (appState.activeChapter !== 'all') {
+        appState.activeChapter = 'all';
+        document.querySelectorAll('.filter-chip').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.chapter === 'all');
+        });
+      }
+      appState.searchQuery = '';
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) searchEl.value = '';
+      appState.expandedSolutions[cardId] = true;
+      renderChapters();
+      const target = document.getElementById(`card-${cardId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /* ===== FILTER & PRACTICE CONTROLS ===== */
+    function setChapterFilter(chap, btn) {
+      appState.activeChapter = chap;
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      renderChapters();
+      saveState();
+    }
+
+    function applyFilters() {
+      const searchEl = document.getElementById('search-input');
+      appState.searchQuery = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      renderChapters();
+    }
+
+    function togglePracticeMode() {
+      appState.practiceMode = !appState.practiceMode;
+      const labelEl = document.getElementById('practice-btn-label');
+      const btnEl = document.getElementById('toggle-practice-btn');
+      if (labelEl) {
+        labelEl.textContent = appState.practiceMode ? `Đang ẩn bước tính (Nhấp để lộ)` : `Ẩn bước tính toán để tự làm`;
+      }
+      if (btnEl) {
+        btnEl.classList.toggle('btn-primary', appState.practiceMode);
+        btnEl.classList.toggle('btn-secondary', !appState.practiceMode);
+      }
+      renderChapters();
+      saveState();
+    }
+
+    function toggleMastery(cardId) {
+      const idx = appState.masteredIds.indexOf(cardId);
+      if (idx === -1) {
+        appState.masteredIds.push(cardId);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      updateMasteryUI();
+      renderChapters();
+      saveState();
+    }
+
+    function toggleSolution(cardId) {
+      appState.expandedSolutions[cardId] = appState.expandedSolutions[cardId] === false ? true : false;
+      renderChapters();
+      saveState();
+    }
+
+    function unmaskStep(el) {
+      if (el) el.classList.remove('is-masked');
+    }
+
+    function resetMastery(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `Nhấp lần nữa để xác nhận`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            if (span) span.textContent = `Đặt lại tiến độ`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `Đặt lại tiến độ`;
+      appState.masteredIds = [];
+      appState.expandedSolutions = {};
+      updateMasteryUI();
+      renderChapters();
+      saveState();
+    }
+
+    /* ===== RENDER 7 CHAPTERS ===== */
+    function renderChapters() {
+      const container = document.getElementById('chapters-container');
+      if (!container) return;
+
+      const q = appState.searchQuery;
+      const chapFilter = appState.activeChapter;
+      let html = '';
+      let matchedTotal = 0;
+
+      CHAPTERS_DATA.forEach(ch => {
+        if (chapFilter !== 'all' && String(ch.chapter) !== chapFilter) return;
+
+        const filteredCards = ch.cards.filter(card => {
+          if (!q) return true;
+          const haystack = [
+            ch.title,
+            card.title,
+            card.source,
+            card.formulas,
+            card.when.join(' '),
+            card.traps.join(' '),
+            card.problem
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+        const matchingRows = ch.tableRows.filter(row => {
+          if (!q) return true;
+          return [row.name, row.formula, row.when, row.trap].join(' ').toLowerCase().includes(q);
+        });
+
+        if (filteredCards.length === 0 && matchingRows.length === 0) return;
+        matchedTotal += filteredCards.length + matchingRows.length;
+
+        const rowsHtml = (matchingRows.length > 0 ? matchingRows : ch.tableRows).map(row => `
+          <tr>
+            <td class="td-name">${row.name}</td>
+            <td class="td-math">${row.formula}</td>
+            <td class="td-when">${row.when}</td>
+            <td class="td-trap">${row.trap}</td>
+          </tr>
+        `).join('');
+
+        const cardsHtml = filteredCards.map(card => {
+          const isMastered = appState.masteredIds.includes(card.id);
+          const isOpen = appState.expandedSolutions[card.id] !== false;
+          const stepsHtml = card.steps.map((st, sIdx) => {
+            const isCheck = sIdx === card.steps.length - 1;
+            const maskClass = (appState.practiceMode && st.maskable) ? 'is-masked' : '';
+            const maskHint = (appState.practiceMode && st.maskable) ? 'title="Nhấp để hiện bước giải"' : '';
+            return `
+              <div class="sol-step ${isCheck ? 'sol-step--check' : ''}">
+                <div class="sol-step-label">${st.label}</div>
+                <div class="sol-step-content ${maskClass}" ${maskHint} onclick="unmaskStep(this)">${st.content}</div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="topic-card ${isMastered ? 'is-mastered' : ''}" id="card-${card.id}">
+              <div class="topic-card-head">
+                <div class="topic-card-title-group">
+                  <div class="topic-tags">
+                    <span class="index-num">${card.badge}</span>
+                    <span class="tag-chip tag-chip--source">${card.source}</span>
+                    ${isMastered ? `<span class="tag-chip tag-chip--done">ĐÃ NẮM VỮNG</span>` : ``}
+                  </div>
+                  <h3 class="topic-title">${card.title}</h3>
+                </div>
+                <button type="button" class="btn btn-sm ${isMastered ? 'btn-mastered' : 'btn-secondary'}" onclick="toggleMastery('${card.id}')">
+                  <span>${isMastered ? '✓ Đã nắm vững' : 'Đánh dấu đã ôn'}</span>
+                </button>
+              </div>
+
+              <div class="topic-grid">
+                <div class="formula-box">
+                  <p class="box-kicker">Công thức trọng tâm</p>
+                  <div class="math-block">${card.formulas}</div>
+                </div>
+                <div class="formula-box">
+                  <p class="box-kicker">Khi nào dùng (Điều kiện áp dụng)</p>
+                  <ul class="condition-list">
+                    ${card.when.map(w => `<li>${w}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="trap-box">
+                <p class="box-kicker">Lưu ý tránh lỗi mất điểm</p>
+                <ul class="trap-list">
+                  ${card.traps.map(t => `<li>${t}</li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="exam-box">
+                <div class="exam-header">
+                  <span class="box-kicker" style="margin:0;color:var(--accent-cyan);">Bài tập minh họa &amp; Lời giải mẫu 5 bước</span>
+                  <button type="button" class="btn btn-sm btn-secondary" onclick="toggleSolution('${card.id}')">
+                    <span>${isOpen ? 'Thu gọn lời giải 5 bước' : 'Mở lời giải 5 bước'}</span>
+                  </button>
+                </div>
+                <div class="exam-prompt">${card.problem}</div>
+                <div class="solution-panel" ${isOpen ? '' : 'hidden'}>
+                  ${stepsHtml}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        html += `
+          <section class="chapter-section" id="chapter-${ch.chapter}" aria-label="${ch.title}">
+            <div>
+              <div class="dossier-bar">
+                <div class="dossier-bar-left">
+                  <span class="dossier-pill">CHƯƠNG 0${ch.chapter}</span>
+                  <span class="dossier-meta">BẢNG TỔNG HỢP CÔNG THỨC &amp; BÀI MẪU TỰ LUẬN</span>
+                </div>
+              </div>
+              <h2 class="chapter-title">${ch.title}</h2>
+              <p class="chapter-lead">${ch.lead}</p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="formula-table">
+                <thead>
+                  <tr>
+                    <th>Công thức / Quy luật</th>
+                    <th>Biểu thức toán học</th>
+                    <th>Khi nào dùng (Điều kiện)</th>
+                    <th>Lỗi mất điểm cần tránh</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="cards-stack">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      });
+
+      if (matchedTotal === 0) {
+        html = `
+          <div class="empty-state">
+            <h3 style="font-family:var(--font-serif);margin-top:0;color:var(--text-primary);">Không tìm thấy công thức hoặc bài tập phù hợp</h3>
+            <p style="color:var(--text-secondary);">Thử xóa từ khóa tìm kiếm hoặc chọn "Tất cả 7 chương" để xem lại toàn bộ cẩm nang.</p>
+            <button type="button" class="btn btn-primary" onclick="clearSearchAndFilter()">Hiển thị toàn bộ 7 chương</button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      renderAllMath(container);
+    }
+
+    function clearSearchAndFilter() {
+      appState.activeChapter = 'all';
+      appState.searchQuery = '';
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) searchEl.value = '';
+      document.querySelectorAll('.filter-chip').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.chapter === 'all');
+      });
+      renderChapters();
+    }
+
+    /* ===== NORMAL DISTRIBUTION SVG VISUALIZER ===== */
+    const Z_TABLE = {
+      '0.10': { two: 1.645, one: 1.282, conf: '90%' },
+      '0.05': { two: 1.960, one: 1.645, conf: '95%' },
+      '0.04': { two: 2.054, one: 1.751, conf: '96%' },
+      '0.02': { two: 2.326, one: 2.054, conf: '98%' },
+      '0.01': { two: 2.576, one: 2.326, conf: '99%' }
+    };
+
+    function normalPDF(z) {
+      return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+    }
+
+    function zToX(z) {
+      return 30 + ((z + 3.5) / 7.0) * 500;
+    }
+
+    function pdfToY(p) {
+      return 215 - (p / 0.42) * 185;
+    }
+
+    function buildAreaPath(zStart, zEnd) {
+      const steps = 60;
+      let d = `M ${zToX(zStart).toFixed(1)} 215`;
+      for (let i = 0; i <= steps; i++) {
+        const z = zStart + (zEnd - zStart) * (i / steps);
+        d += ` L ${zToX(z).toFixed(1)} ${pdfToY(normalPDF(z)).toFixed(1)}`;
+      }
+      d += ` L ${zToX(zEnd).toFixed(1)} 215 Z`;
+      return d;
+    }
+
+    function updateDistributionViz() {
+      const alphaSel = document.getElementById('viz-alpha');
+      const tailSel = document.getElementById('viz-tail');
+      const readoutEl = document.getElementById('viz-readout');
+      const curveEl = document.getElementById('svg-curve');
+      const leftEl = document.getElementById('svg-reject-left');
+      const rightEl = document.getElementById('svg-reject-right');
+      const acceptEl = document.getElementById('svg-accept');
+      const markersEl = document.getElementById('svg-markers');
+      const gridEl = document.getElementById('svg-grid');
+
+      if (!alphaSel || !tailSel || !curveEl || !markersEl) return;
+
+      const alphaKey = alphaSel.value;
+      const tail = tailSel.value;
+      const entry = Z_TABLE[alphaKey] || Z_TABLE['0.05'];
+
+      let curveD = '';
+      for (let i = 0; i <= 140; i++) {
+        const z = -3.5 + (7.0 * i) / 140;
+        const cmd = i === 0 ? 'M' : 'L';
+        curveD += `${cmd} ${zToX(z).toFixed(1)} ${pdfToY(normalPDF(z)).toFixed(1)} `;
+      }
+      curveEl.setAttribute('d', curveD);
+
+      if (gridEl) {
+        let ticks = '';
+        [-3, -2, -1, 0, 1, 2, 3].forEach(z => {
+          const x = zToX(z).toFixed(1);
+          ticks += `<line x1="${x}" y1="215" x2="${x}" y2="221" stroke="#475569" stroke-width="1"/>`;
+          ticks += `<text x="${x}" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#94a3b8">${z}</text>`;
+        });
+        gridEl.innerHTML = ticks;
+      }
+
+      let critHtml = '';
+      let markerSvg = '';
+
+      if (tail === 'two') {
+        const zc = entry.two;
+        leftEl.setAttribute('d', buildAreaPath(-3.5, -zc));
+        rightEl.setAttribute('d', buildAreaPath(zc, 3.5));
+        acceptEl.setAttribute('d', buildAreaPath(-zc, zc));
+        const xl = zToX(-zc).toFixed(1);
+        const xr = zToX(zc).toFixed(1);
+        markerSvg = `
+          <line x1="${xl}" y1="45" x2="${xl}" y2="215" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="${xr}" y1="45" x2="${xr}" y2="215" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="${xl}" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="12" fill="#fca5a5">-${zc.toFixed(3)}</text>
+          <text x="${xr}" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="12" fill="#fca5a5">+${zc.toFixed(3)}</text>
+          <text x="280" y="140" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="#bae6fd">1 − α = ${entry.conf}</text>
+        `;
+        critHtml = `
+          <div class="router-result-title">Giá trị tới hạn hai phía: $z_{\\alpha/2} = ${zc.toFixed(3).replace('.', '{,}')}$</div>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">• Khoảng tin cậy đối xứng (${entry.conf}): dùng $z_{\\alpha/2} = ${zc.toFixed(3).replace('.', '{,}')}$.<br>
+          • Miền bác bỏ 2 phía $W_\\alpha$: $|Z_{qs}| > ${zc.toFixed(3).replace('.', '{,}')}$.</p>
+        `;
+      } else if (tail === 'right') {
+        const zc = entry.one;
+        leftEl.setAttribute('d', '');
+        rightEl.setAttribute('d', buildAreaPath(zc, 3.5));
+        acceptEl.setAttribute('d', buildAreaPath(-3.5, zc));
+        const xr = zToX(zc).toFixed(1);
+        markerSvg = `
+          <line x1="${xr}" y1="45" x2="${xr}" y2="215" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="${xr}" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="12" fill="#fca5a5">+${zc.toFixed(3)}</text>
+          <text x="240" y="140" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="#bae6fd">Chấp nhận H0 (${entry.conf})</text>
+        `;
+        critHtml = `
+          <div class="router-result-title">Giá trị tới hạn phía phải: $z_{\\alpha} = ${zc.toFixed(3).replace('.', '{,}')}$</div>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">• Đối thuyết $H_1: \\mu > \\mu_0$ (hoặc $p > p_0$).<br>
+          • Miền bác bỏ $W_\\alpha$: $Z_{qs} > ${zc.toFixed(3).replace('.', '{,}')}$.</p>
+        `;
+      } else {
+        const zc = entry.one;
+        leftEl.setAttribute('d', buildAreaPath(-3.5, -zc));
+        rightEl.setAttribute('d', '');
+        acceptEl.setAttribute('d', buildAreaPath(-zc, 3.5));
+        const xl = zToX(-zc).toFixed(1);
+        markerSvg = `
+          <line x1="${xl}" y1="45" x2="${xl}" y2="215" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="${xl}" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="12" fill="#fca5a5">-${zc.toFixed(3)}</text>
+          <text x="320" y="140" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="#bae6fd">Chấp nhận H0 (${entry.conf})</text>
+        `;
+        critHtml = `
+          <div class="router-result-title">Giá trị tới hạn phía trái: $-z_{\\alpha} = -${zc.toFixed(3).replace('.', '{,}')}$</div>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">• Đối thuyết $H_1: \\mu < \\mu_0$ (hoặc $p < p_0$).<br>
+          • Miền bác bỏ $W_\\alpha$: $Z_{qs} < -${zc.toFixed(3).replace('.', '{,}')}$.</p>
+        `;
+      }
+
+      markersEl.innerHTML = markerSvg;
+      if (readoutEl) {
+        readoutEl.innerHTML = critHtml;
+        renderAllMath(readoutEl);
+      }
+    }
+
+    /* ===== BOOTSTRAP ===== */
+    async function initApp() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (Array.isArray(parsed.masteredIds)) appState.masteredIds = parsed.masteredIds;
+            if (typeof parsed.activeChapter === 'string') appState.activeChapter = parsed.activeChapter;
+            if (typeof parsed.practiceMode === 'boolean') appState.practiceMode = parsed.practiceMode;
+            if (parsed.expandedSolutions && typeof parsed.expandedSolutions === 'object') {
+              appState.expandedSolutions = parsed.expandedSolutions;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+            if (typeof saved.activeChapter === 'string') appState.activeChapter = saved.activeChapter;
+            if (typeof saved.practiceMode === 'boolean') appState.practiceMode = saved.practiceMode;
+            if (saved.expandedSolutions && typeof saved.expandedSolutions === 'object') {
+              appState.expandedSolutions = saved.expandedSolutions;
+            }
+          }
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.chapter === appState.activeChapter);
+      });
+      const labelEl = document.getElementById('practice-btn-label');
+      const btnEl = document.getElementById('toggle-practice-btn');
+      if (labelEl) {
+        labelEl.textContent = appState.practiceMode ? `Đang ẩn bước tính (Nhấp để lộ)` : `Ẩn bước tính toán để tự làm`;
+      }
+      if (btnEl) {
+        btnEl.classList.toggle('btn-primary', appState.practiceMode);
+        btnEl.classList.toggle('btn-secondary', !appState.practiceMode);
+      }
+
+      updateMasteryUI();
+      updateRouterClues();
+      renderChapters();
+      updateDistributionViz();
+      renderAllMath(document.body);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
